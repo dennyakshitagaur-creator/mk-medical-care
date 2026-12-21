@@ -1,0 +1,37 @@
+MK Medical Care | Public hospital directory • 21 December 2026
+Each entry links to an official facility or department page and a provider-operated doctor directory.
+The Fortis directory covers several hospitals. Confirm campus and specialty when choosing a doctor.
+Entries indicate selected departments only. Confirm individual treatments directly with the provider.
+No sponsorship, relationship, availability or ranking is implied.
+
+Fortis Hospital, Bannerghatta Road • Bengaluru
+https://www.fortishealthcare.com/location/fortis-hospital-bg-road-bangalore
+https://www.fortishealthcare.com/doctors
+
+Apollo Hospitals, Greams Road • Chennai
+https://www.apollohospitals.com/hospitals/apollo-hospitals-greams-road-chennai
+https://www.apollohospitals.com/doctors?f%5B0%5D=cities%3A12&f%5B1%5D=hospital%3A276758
+
+Fortis Memorial Research Institute • Gurugram
+https://www.fortishealthcare.com/location/fortis-memorial-research-institute-gurgaon
+https://www.fortishealthcare.com/doctors
+
+Apollo Hospitals, Jubilee Hills • Hyderabad
+https://www.apollohospitals.com/hospitals/apollo-health-city-jubilee-hills
+https://www.apollohospitals.com/doctors?f%5B0%5D=cities%3A25&f%5B1%5D=hospital%3A276856
+
+Manipal Hospitals, Salt Lake • Kolkata
+https://www.manipalhospitals.com/saltlake/specialities/
+https://www.manipalhospitals.com/saltlake/doctors-list/
+
+Fortis Hospital, Mulund • Mumbai
+https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai
+https://www.fortishealthcare.com/doctors
+
+Max Super Speciality Hospital, Saket • New Delhi
+https://www.maxhealthcare.in/hospital-network/max-super-speciality-hospital-saket
+https://www.maxhealthcare.in/find-a-doctor?hospital%5B0%5D=max-super-speciality-hospital-saket
+
+Manipal Hospitals, Kharadi • Pune
+https://www.manipalhospitals.com/kharadi/
+https://www.manipalhospitals.com/kharadi/doctors-list/
