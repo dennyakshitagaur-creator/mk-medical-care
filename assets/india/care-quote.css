@@ -1,0 +1,56 @@
+/* Devanagari characters used in the verse. Eczar is distributed under the SIL Open Font License. */
+@font-face {
+  font-family: "Eczar Verse";
+  src: url("./eczar-verse.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.mk-hero .mk-intro > h1:first-child {margin-top:0}
+.care-quote {
+  margin:0 auto;
+  padding:clamp(24px,2.25vw,32px) 12px 8px;
+  color:#10394b;
+  text-align:center;
+  text-wrap:balance;
+}
+.care-quote blockquote, .care-quote p {margin:0}
+.care-quote [lang="sa"] {
+  font:400 clamp(21px,2vw,27px)/1.48 "Eczar Verse","Noto Serif Devanagari","Kohinoor Devanagari",Mangal,serif;
+  letter-spacing:normal;
+  color:#0b514f;
+}
+.care-quote [lang="en"] {
+  font:italic clamp(17px,1.55vw,21px)/1.4 Georgia,"Times New Roman",serif;
+  margin:2px auto 0;
+}
+.care-quote figcaption {
+  margin-top:10px;
+  font-size:14px;
+  line-height:1.45;
+  font-weight:700;
+  color:#096963;
+}
+.care-quote figcaption span {
+  display:block;
+  color:#526a74;
+  font-size:13px;
+  font-weight:500;
+}
+@media (min-width:760px) {
+  .care-quote [lang="sa"] {display:flex;align-items:center;justify-content:center;gap:20px}
+  .care-quote [lang="sa"]::before, .care-quote [lang="sa"]::after {
+    content:"";
+    width:clamp(60px,8vw,112px);
+    height:8px;
+    background:linear-gradient(90deg,transparent,#bf8b37) left center / calc(100% - 5px) 1px no-repeat,
+               linear-gradient(#bf8b37,#bf8b37) right center / 8px 8px no-repeat;
+    clip-path:polygon(0 40%,calc(100% - 8px) 40%,calc(100% - 4px) 0,100% 50%,calc(100% - 4px) 100%,calc(100% - 8px) 60%,0 60%);
+  }
+  .care-quote [lang="sa"]::after {transform:scaleX(-1)}
+}
+@media (max-width:480px) {
+  .care-quote {padding:22px 6px 4px}
+  .care-quote [lang="sa"] {font-size:clamp(19px,5.3vw,22px)}
+  .care-quote [lang="en"] {margin-top:5px}
+}
