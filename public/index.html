@@ -706,7 +706,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js';
 import {
   getFirestore, collection, doc, addDoc, setDoc, updateDoc, Bytes,
-  getDocFromServer, onSnapshot, query, where, writeBatch, serverTimestamp
+  getDocFromServer, onSnapshot, disableNetwork, enableNetwork, query, where, writeBatch, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js';
 import {getStorage, ref, getBytes, getMetadata} from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-storage.js';
 const firebaseConfig = {
@@ -926,7 +926,7 @@ const caseTime=c=>c.createdAt?.toMillis?.()??0;
 const live=seq=>seq===session && !!signedUser && signedUser.uid===auth.currentUser?.uid;
 const stop=list=>list.splice(0).forEach(f=>f());
 function stopCases(){
-  stop(caseUnsub);clearTimeout(releaseTimer);
+  stop(caseUnsub);clearTimeout(releaseTimer);retriedOffers.clear();
   for(const off of offerWatches.values())off();
   offerWatches.clear();offers.clear();offerErrors.clear();cases=[];bookings=[];
   caseState=bookingState='loading';
@@ -1113,6 +1113,14 @@ async function sendRequest(){
 }
 
 
+// A listener opened before release can retain its earlier request time.
+// Reopen the connection once on a denied first check, without reloading the form.
+const retriedOffers=new Set();
+let reconnecting;
+async function reconnectOffers(){
+  if(!reconnecting)reconnecting=disableNetwork(db).then(()=>enableNetwork(db)).finally(()=>{reconnecting=null});
+  return reconnecting;
+}
 function syncOffers(){
   clearTimeout(releaseTimer);
   let next=Infinity;
@@ -1130,8 +1138,18 @@ function syncOffers(){
       const off=onSnapshot(collection(db,'cases',c.id,'offers'),{includeMetadataChanges:true},snap=>{
         if(!live(seq)||!offerWatches.has(c.id)||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
         offers.set(c.id,rows(snap));offerErrors.delete(c.id);renderTracking();
-      },()=>{
-        if(!live(seq)||!offerWatches.has(c.id))return;
+      },async err=>{
+        if(!live(seq)||offerWatches.get(c.id)!==off)return;
+        if(err.code==='permission-denied'&&who()==='patient'&&!offers.has(c.id)&&!retriedOffers.has(c.id)){
+          retriedOffers.add(c.id);
+          try{
+            await reconnectOffers();
+            if(live(seq)&&offerWatches.get(c.id)===off)retryOffer(c.id);
+            return;
+          }catch{
+            if(!live(seq)||offerWatches.get(c.id)!==off)return;
+          }
+        }
         offers.delete(c.id);offerErrors.add(c.id);renderTracking();
         if(currentCase?.id===c.id){resetDraft();stage(5)}
       });
