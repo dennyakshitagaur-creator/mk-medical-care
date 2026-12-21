@@ -41,7 +41,6 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,san
 .btn.secondary:hover{border-color:#8fbfbd}
 :where(.btn,.tab,.chips button,a,summary):focus-visible{outline:3px solid #57bcbb;outline-offset:3px}
 .mk-hero{margin-top:22px;display:block;position:relative;isolation:isolate;padding:clamp(33px,3.5vw,47px) clamp(28px,4vw,53px);border-radius:25px;background:radial-gradient(ellipse at 90% 78%,#298784 0%,#175869 31%,transparent 64%),linear-gradient(119deg,#082638,#0c3c54 65%,#0d4355);box-shadow:0 8px 23px #0934490b}
-.mk-hero .mk-landscape{display:block;width:49%;position:absolute;bottom:0;right:0;height:auto;pointer-events:none;z-index:-1}
 .mk-intro{min-width:0;width:57%}
 .mk-private{color:#baf2e3;letter-spacing:.14em;display:inline-flex;gap:8px;align-items:center;font-size:11px;font-weight:750;text-transform:uppercase}
 .mk-hero h1{font-weight:610;letter-spacing:-.052em;text-wrap:balance;font-size:clamp(42px,5vw,64px);line-height:1.03;margin:13px 0 15px}
@@ -69,7 +68,6 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,san
 .form-grid label,.auth-box label,.field{font-weight:650}
 input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
 @media(max-width:1000px) and (min-width:701px){
-  .mk-hero .mk-landscape{width:52%;right:-2%;bottom:auto;top:50%;transform:translateY(-50%);mask-image:linear-gradient(0deg,transparent,#000 15%)}
   .mk-intro{width:56%}
   .mk-hero .searchbar .btn{padding-inline:20px}
   .mk-hero .chips{gap:6px}
@@ -81,7 +79,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
   .mk-private{font-size:10.5px;letter-spacing:.1em;gap:6px}
   .mk-hero h1{margin:16px 0 23px;line-height:1.05;font-size:clamp(28px,7.5vw,46px)}
   .mk-hero p{font-size:15px;line-height:1.48;max-width:100%}
-  .mk-hero .mk-landscape{width:clamp(143px,45%,224px);top:16px;right:-2%;bottom:auto;mask-image:linear-gradient(0deg,transparent 0%,#000 18%)}
   .mk-hero .searchbar{margin:19px 0 13px;padding:5px 5px 5px 11px;gap:7px}
   .mk-hero .searchbar .btn{padding:12px 16px;font-size:14px}
   .mk-hero .searchbar svg{width:17px}
@@ -99,7 +96,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
   .card,.panel,.summary{padding:17px}
 }
 @media(max-width:430px){
-  .mk-hero .mk-landscape{top:20px}
   .mk-hero .searchbar input{font-size:16px}
   .mk-hero .searchbar input::placeholder{font-size:13px}
   .mk-hero .chips button{font-size:11.5px;padding:8px 10px}
@@ -109,7 +105,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
   .mk-hero{padding:20px 14px}
   .mk-private{font-size:9px}
   .mk-hero h1{font-size:25px}
-  .mk-hero .mk-landscape{top:21px}
   .mk-hero .searchbar .btn{padding-inline:14px}
   .mk-hero .searchbar svg{display:none}
   .tabs{gap:5px}
@@ -135,8 +130,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
 .logo-words{font-size:clamp(22px,2.05vw,31px)}
 @media(max-width:1150px){.header-row{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0}.guide-nav{order:3;width:100%;justify-content:space-between;gap:10px;overflow-x:auto}.guide-nav a{flex:none;font-size:14px}.header-actions{margin-left:auto}}
 @media(max-width:550px){.guide-nav a{font-size:12px}.guide-nav{gap:7px}.guide-nav a:last-child{display:none}.logo-words{font-size:clamp(18px,5vw,22px)}.logo-words small{font-size:8px}.header-actions .btn{padding:10px 12px}.user-tag{max-width:150px}.guide-note{font-size:14px}.mk-private{font-size:10px}}
-@media(max-width:359px){.header-row{gap:8px}.guide-nav a{font-size:11px}.logo-words small{font-size:7px}.mk-private{font-size:9px}.mk-hero .mk-landscape{width:43%}.header-actions .btn{padding:9px 11px}}
+@media(max-width:359px){.header-row{gap:8px}.guide-nav a{font-size:11px}.logo-words small{font-size:7px}.mk-private{font-size:9px}.header-actions .btn{padding:9px 11px}}
 </style>
+<link rel="stylesheet" href="./assets/india/landmarks.css">
+<script defer src="./assets/india/landmarks.js"></script>
 </head>
 <body>
  <div class="motto">MK MEDICAL CARE <span>✦ Global Patients. Trusted Indian Care.</span></div>
@@ -161,105 +158,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
        <span class="welcome-role">Patient</span>
      </div>
   <div class="hero mk-hero">
-  <svg class="mk-landscape" aria-hidden="true" focusable="false" viewBox="0 0 560 420" fill="none">
-    <defs>
-      <linearGradient id="mkSunset" x2="0" y2="1">
-        <stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#ffc88e"/><stop offset="1" stop-color="#ed947e"/>
-      </linearGradient>
-      <linearGradient id="mkLake" x2="0" y2="1">
-        <stop stop-color="#379291"/><stop offset="1" stop-color="#114359"/>
-      </linearGradient>
-      <linearGradient id="mkStone">
-        <stop stop-color="#f8cc9f"/><stop offset=".5" stop-color="#fff3da"/><stop offset=".9" stop-color="#ffedd1"/><stop offset="1" stop-color="#e4ac8b"/>
-      </linearGradient>
-      <linearGradient id="mkShade">
-        <stop stop-color="white" stop-opacity="0"/><stop offset=".31" stop-color="white"/>
-      </linearGradient>
-      <mask id="mkHaze"><path fill="url(#mkShade)" d="M0 0h560v420H0z"/></mask>
-      <clipPath id="mkDisc"><circle cx="325" cy="222" r="151"/></clipPath>
-      <path id="mkSpire" d="M0 0v-16M-3-12Q0-7 3-12M0-22v6" stroke="#f6d490" stroke-linecap="round" stroke-width="1.6"/>
-      <g id="mkPavilion">
-        <use href="#mkSpire" transform="translate(0 -42) scale(.55)"/>
-        <path d="M-14-23q-2-10 8-15l6-6 6 6q10 5 8 15z" fill="url(#mkStone)"/>
-        <path d="M-16-24h32l-2 3h-28zM-17-5h34v5h-34z" fill="#f2bb90"/>
-        <path d="M-12-21h24v16h-24z" fill="#fff0d1"/>
-        <path d="M-9-6v-9q1-3 3-3 3 0 3 3v9zM3-6v-9q1-3 3-3 3 0 3 3v9z" fill="#52787a"/>
-      </g>
-      <g id="mkTower">
-        <path d="M-11 0l5-112H6L11 0z" fill="url(#mkStone)"/>
-        <path d="M2-110L5 0M-3-110L-6 0" stroke="#d99e83" stroke-width="1" opacity=".7"/>
-        <path d="M-15-4h30v6h-30zM-12-40h24l-2 5h-20zM-11-77h22l-2 5h-18zM-10-113h20l-2 5h-16z" fill="#e2a17f"/>
-        <path d="M-14-41h28M-13-78h26M-11-114h22" stroke="#ffe9bb" stroke-width="3"/>
-        <use href="#mkPavilion" transform="translate(0 -115) scale(.64)"/>
-      </g>
-      <g id="mkNiche">
-        <rect y="-30" x="-10" width="20" height="30" rx="1" stroke="#cb8d74" stroke-width="1.2"/>
-        <path d="M-7-2v-12q0-6 7-11 7 5 7 11v12z" fill="#a77469"/>
-        <path d="M-4-2v-11q0-4 4-8 4 4 4 8v11z" fill="#43606a"/>
-      </g>
-      <g id="mkWing">
-        <path d="M-94 0v-74h58V0z" fill="#f6c299"/>
-        <path d="M-94-74h24V0h-24z" fill="#d99b80"/>
-        <use href="#mkNiche" x="-82" y="-37"/><use href="#mkNiche" x="-82" y="-4"/>
-        <use href="#mkNiche" x="-55" y="-37"/><use href="#mkNiche" x="-55" y="-4"/>
-        <path d="M-98-77h63v5h-63zM-96-37h60M-70-74V0" stroke="#ffebc5" stroke-width="2"/>
-        <path d="M-95-80v-12M-70-80v-12" stroke="#ffedcd" stroke-width="3" stroke-linecap="round"/>
-        <use href="#mkPavilion" transform="translate(-59 -79) scale(1.15)"/>
-      </g>
-      <path id="mkCypress" d="M0 0C-12-2-6-28 0-42 6-28 12-2 0 0z"/>
-      <path id="mkBird" d="M-12-4Q-4-4 0 2 3-5 11-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-    </defs>
-    <g mask="url(#mkHaze)">
-      <circle cx="325" cy="222" r="212" stroke="#94d9cb" stroke-opacity=".19"/>
-      <circle cx="325" cy="222" r="198" stroke="#94d9cb" stroke-opacity=".36" stroke-dasharray="1 6" stroke-width="1.4"/>
-      <circle cx="325" cy="222" r="173" stroke="#ffdda6" stroke-opacity=".45"/>
-      <circle cx="325" cy="222" r="164" fill="#ffe3af" fill-opacity=".075"/>
-      <circle cx="325" cy="222" r="151" fill="url(#mkSunset)"/>
-      <g clip-path="url(#mkDisc)">
-        <path d="M165 173h60q9-15 18-9 22-21 40 7l53 2-32 5H165zM352 130h39q13-23 35-2l37 2v4zM360 211h44q16-19 31-5 25-16 51 4l-10 7H359z" fill="#fff5cf" opacity=".56"/>
-        <path d="M147 268q38-33 79-8t72 5l79-15q44-10 67 0 71-28 109-19v98H147z" fill="#dd8d79"/>
-      </g>
-      <g stroke="#ffd8a0" stroke-width="1.5" stroke-linecap="round">
-        <path d="M129 165v14m-7-7h14M456 68v11m-5.5-5.5h11M523 173v13m-6-6h12M243 47v10m-5-5h10"/>
-      </g>
-      <g fill="#fce3ad"><circle cx="178" cy="90" r="2"/><circle cx="123" cy="268" r="2"/><circle cx="510" cy="117" r="2"/><circle cx="374" cy="34" r="2.5"/></g>
-      <g color="#154759"><use href="#mkBird" transform="translate(242 134) scale(.85)"/><use href="#mkBird" transform="translate(273 120) scale(.55)"/><use href="#mkBird" transform="translate(407 169) scale(.76)"/><use href="#mkBird" transform="translate(381 159) scale(.53)"/></g>
-      <path d="M0 314q33-22 76-16 21-30 80-16 58-38 91 3l150-4q41-27 77-13 30-33 90-26v103H0z" fill="#39817e"/>
-      <path d="M0 318l88-18q43-10 60 1 34-22 70-3l165 4q59-16 87-8 51-25 90-18v70H0z" fill="#185363"/>
-      <g transform="translate(325 315)">
-        <use href="#mkTower" transform="translate(-119 0) scale(.72)"/><use href="#mkTower" transform="translate(119 0) scale(.72)"/>
-        <path d="M-153 0v-9h306V0z" fill="#d7987a"/>
-        <use href="#mkWing"/><use href="#mkWing" transform="scale(-1 1)"/>
-        <path d="M-40-91v-30h80v30z" fill="#ffedcc"/>
-        <path d="M-44-120Q-66-155-23-179Q-7-187 0-196Q7-187 23-179Q66-155 44-120z" fill="url(#mkStone)"/>
-        <path d="M-35-120Q-50-154-16-179L0-196Q-45-153-19-120M35-120Q50-154 16-179L0-196Q45-153 19-120" stroke="#ce9072" opacity=".7" stroke-width="1"/>
-        <path d="M-20-180l4-6 5 3 3-9 4 5 4-12 4 12 4-5 3 9 5-3 4 6q-18-4-40 0" fill="#eaaf75"/>
-        <use href="#mkSpire" transform="translate(0 -196) scale(1.1)"/>
-        <path d="M-45-120h90v5h-90zM-42-107h84v4h-84z" fill="#dfa27c"/>
-        <path d="M-39-96h78V0h-78z" fill="url(#mkStone)"/>
-        <path d="M-41-96h82M-38-94V0M38-94V0" stroke="#fff1cc" stroke-width="4"/>
-        <path d="M-33-89h66V0h-66z" stroke="#d09172" stroke-width="1.5"/>
-        <path d="M-27 0v-44Q-27-62 0-78 27-62 27-44V0z" fill="#af796d"/>
-        <path d="M-22 0v-42Q-22-59 0-72 22-59 22-42V0z" fill="#295665"/>
-        <path d="M-18 0v-39q0-13 18-25 18 12 18 25V0" stroke="#5e8d8a" stroke-width="1.4"/>
-        <use href="#mkNiche" transform="translate(0 -1) scale(1.08)"/>
-        <g fill="#e8a97d"><circle cx="-22" cy="-74" r="4"/><circle cx="22" cy="-74" r="4"/></g>
-        <path d="M-39-97v-9M39-97v-9" stroke="#ebbb86" stroke-width="2"/>
-        <use href="#mkTower" x="-158"/><use href="#mkTower" x="158"/>
-        <path d="M-172-2h344v11h-344z" fill="#f7cba1"/><path d="M-172 5h344v8h-344z" fill="#ae7268"/>
-      </g>
-      <g fill="#103e4e">
-        <use href="#mkCypress" x="190" y="328"/><use href="#mkCypress" x="214" y="334"/>
-        <use href="#mkCypress" x="246" y="338"/><use href="#mkCypress" x="399" y="337"/>
-        <use href="#mkCypress" x="434" y="330"/><use href="#mkCypress" x="455" y="328"/>
-      </g>
-      <path d="M0 328Q70 300 115 318Q144 293 182 327q48-9 100 6h95q20-11 47-7 44-18 66-3 28-29 70-28v73H0z" fill="#0b3547"/>
-      <path d="M0 339h560v81H0z" fill="url(#mkLake)"/>
-      <path d="M187 344h264l-35 4h-87l42 5-83 2-54-3 60-3zm66 15h137l-27 3h-68l-31 2zm53 9h53l-22 3h-62zm-34 13h75l-41 3zm20 12 66-2-37 4z" fill="#ffd8a4" opacity=".75"/>
-      <path d="M176 355h46m160 14h28m-55 9h42m-172-7h28m-98 18h124m149-32h46m-89 41h135m-271 10h69m48-18h83M97 363h54" stroke="#8ad2bd" stroke-width="1.5" stroke-opacity=".6" stroke-linecap="round"/>
-      <path d="M0 328q101-35 183 11l78 3-98 7-60 18 44 4-147 26zm560-34q-39 17-52 38l-84 9 68 7 68 19z" fill="#0c394a"/>
-    </g>
-  </svg>
   <div class="mk-intro">
     <span class="mk-private"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3" stroke-linecap="round"/></svg>International patient guide</span>
     <h1>Plan your care<br><em>in India.</em></h1>
@@ -272,6 +170,33 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
     </form>
     <div id="quickTreatments" class="chips"></div>
   </div>
+  <section class="landmarks" aria-roledescription="carousel" aria-label="Landmarks across India">
+    <img class="landmark-photo is-current" fetchpriority="high" src="./assets/india/udaipur.webp" style="--focus:50% 46%" alt="" data-city="Udaipur" data-place="City Palace" decoding="async" draggable="false">
+    <img class="landmark-photo" data-src="./assets/india/jaipur.webp" style="--focus:50% 2%" alt="" data-city="Jaipur" data-place="Hawa Mahal" decoding="async" draggable="false">
+    <img class="landmark-photo" data-src="./assets/india/mumbai.webp" style="--focus:54% 56%" alt="" data-city="Mumbai" data-place="Gateway of India" decoding="async" draggable="false">
+    <img class="landmark-photo" data-src="./assets/india/hyderabad.webp" style="--focus:50% 1%" alt="" data-city="Hyderabad" data-place="Charminar" decoding="async" draggable="false">
+    <img class="landmark-photo" data-src="./assets/india/amritsar.webp" style="--focus:50% 50%" alt="" data-city="Amritsar" data-place="Golden Temple" decoding="async" draggable="false">
+    <img class="landmark-photo" data-src="./assets/india/kolkata.webp" style="--focus:50% 15%" alt="" data-city="Kolkata" data-place="Victoria Memorial" decoding="async" draggable="false">
+    <img class="landmark-photo" data-src="./assets/india/bengaluru.webp" style="--focus:50% 0%" alt="" data-city="Bengaluru" data-place="Vidhana Soudha" decoding="async" draggable="false">
+    <img class="landmark-photo" data-src="./assets/india/delhi.webp" style="--focus:50% 22%" alt="" data-city="New Delhi" data-place="India Gate" decoding="async" draggable="false">
+    <img class="landmark-photo" data-src="./assets/india/kochi.webp" style="--focus:52% 50%" alt="" data-city="Kochi" data-place="Fishing Nets" decoding="async" draggable="false">
+    <div class="landmark-bar">
+      <div class="landmark-info">
+        <span class="landmark-city"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span class="landmark-place">Udaipur</span></span>
+        <span class="landmark-name">City Palace</span>
+      </div>
+      <div class="landmark-controls" hidden>
+        <button type="button" data-previous aria-label="Previous photo" title="Previous photo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-toggle aria-label="Pause slideshow">
+          <svg class="pause-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="3" width="5" height="18" rx="1.5"/><rect x="14" y="3" width="5" height="18" rx="1.5"/></svg>
+          <svg class="play-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3 21 12 6 21Z"/></svg>
+        </button>
+        <button type="button" data-next aria-label="Next photo" title="Next photo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="landmark-index" aria-hidden="true" hidden></div>
+    <span class="sr-only landmark-status" aria-live="polite" aria-atomic="true"></span>
+  </section>
 </div>
 
      <aside class="guide-note"><strong>Before you travel</strong> &nbsp; Your final medical expenses may increase or decrease after examination and tests in India. Hotels, apartments, transport and interpreters are optional. <a href="./guide/#prepare">See which records to prepare</a></aside>
@@ -300,7 +225,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
      </div>
    </section>
  </main>
- <footer><div class="container footer-grid"><div><strong>MK Medical Care</strong><p>Global Patients. Trusted Indian Care.</p></div><div class="footer-disclaimer">This platform does not make medical decisions. A clinician must assess suitability, final costs and appointment eligibility.</div></div></footer>
+ <footer><div class="container footer-grid"><div><strong>MK Medical Care</strong><p>Global Patients. Trusted Indian Care.</p><a class="landmark-credits" target="_blank" rel="noopener noreferrer" href="./assets/india/credits.html">Photo credits</a></div><div class="footer-disclaimer">This platform does not make medical decisions. A clinician must assess suitability, final costs and appointment eligibility.</div></div></footer>
 
  <dialog id="authDialog" class="auth-dialog"><form id="authForm" class="auth-box"><button type="button" class="close" id="authClose" aria-label="Close dialog">×</button><span class="eyebrow teal">SECURE ACCOUNT</span><h2 id="authTitle">Sign in</h2><p id="authHelp" class="muted">Use an email and password to access your private dashboard.</p><label id="authNameWrap" hidden>Name <input id="authName" maxlength="120" autocomplete="name" placeholder="Your name"></label><label>Email <input id="authEmail" maxlength="254" type="email" required autocomplete="email"></label><label>Password <input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></label><label id="authRoleWrap" hidden>Account type<select id="authRole"><option value="patient">Patient</option><option value="agency">Medical Agency</option></select></label><button class="btn primary fullwidth" id="authSubmit" type="submit">Sign in</button><button type="button" class="btn linkbtn" id="authSwap">Create a new account</button><div id="authError" class="notice error" hidden></div></form></dialog>
  <script type="module">
