@@ -1,0 +1,87 @@
+/* The search stays in normal flow at every width. */
+.mk-hero {
+  --deep:#09293c;
+  background:linear-gradient(117deg,var(--deep) 2%,#0d4050 65%);
+}
+.mk-hero .mk-intro {width:52%;position:relative;z-index:1}
+.landmarks {
+  position:absolute;inset:0 0 0 auto;width:57%;overflow:hidden;
+  color:#fff;isolation:isolate;touch-action:pan-y pinch-zoom;
+  mask-image:linear-gradient(90deg,transparent,#000 16%);
+  --edge:clamp(24px,3vw,42px);
+}
+.landmarks::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#0a3244 0%,rgba(10,50,68,.94) 9%,rgba(10,50,68,.76) 17%,rgba(10,50,68,.19) 33%,transparent 48%),
+             linear-gradient(0deg,rgba(3,21,33,.93),rgba(4,24,35,.61) 17%,rgba(4,24,35,.09) 32%,transparent 46%);
+}
+.landmarks .landmark-photo {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:var(--focus);transition:opacity .8s ease;opacity:0;pointer-events:none;user-select:none}
+.landmarks .landmark-photo.is-current {opacity:1}
+.landmark-bar {
+  position:absolute;z-index:1;left:28%;bottom:var(--edge);right:var(--edge);
+  display:flex;gap:10px;align-items:flex-end;justify-content:space-between;
+}
+.landmark-name {display:block;font:normal 500 clamp(23px,2.3vw,32px)/1.12 Georgia,serif;
+  letter-spacing:-.018em;text-shadow:0 1px 6px #051f30aa}
+.landmark-city {display:flex;align-items:center;gap:6px;margin-bottom:6px;color:#ffe0a8;
+  font:700 clamp(11px,.9vw,13px)/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.145em}
+.landmark-city svg {height:1.2em;width:1.2em}
+.landmark-controls {display:flex;align-items:center;gap:8px;flex:none}
+.landmark-controls button {display:grid;place-items:center;width:41px;height:41px;
+  color:white;padding:0;border-radius:50%;background:#09293c5c;
+  border:1px solid #ffffff87;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.landmark-controls button:focus-visible {outline:3px solid #ffd994;outline-offset:2px}
+.landmark-controls button:hover {background:#fff;color:#103449}
+.landmark-controls svg {width:20px;height:20px;pointer-events:none}
+.landmark-controls [data-toggle] svg {width:17px;height:17px}
+.landmark-controls [data-toggle][data-paused] .pause-icon,
+.landmark-controls [data-toggle]:not([data-paused]) .play-icon {display:none}
+.landmark-index {position:absolute;z-index:1;bottom:calc(var(--edge) * .49);left:28%;right:var(--edge);
+  display:flex;gap:5px;pointer-events:none}
+.landmark-index i {height:3px;border-radius:3px;flex:1;background:#ffffff50}
+.landmark-index .is-current {background:#ffda95}
+footer a.landmark-credits {display:inline-block;color:#c4dbe6;font-size:13px;text-underline-offset:3px;text-decoration:underline;padding:4px 0}
+footer a.landmark-credits:hover {color:white}
+@media (max-width:1000px) and (min-width:701px) {
+  .mk-hero .mk-intro {width:51%}
+  .landmarks {width:56%;--edge:22px}
+  .landmark-bar,.landmark-index {left:23%}
+  .landmark-controls {gap:5px}
+  .landmark-controls button {width:36px;height:36px}
+  .landmark-name {font-size:clamp(20px,2.5vw,24px)}
+}
+@media (max-width:700px) {
+  .mk-hero {padding:0;background:linear-gradient(140deg,#082839,#0d4050 46%)}
+  .mk-hero .mk-intro {width:auto;padding:24px 20px 0}
+  .mk-hero h1 {margin:12px 0;line-height:1.07;font-size:clamp(33px,9vw,44px)}
+  .mk-hero .searchbar {margin:16px 0 12px}
+  .landmarks {position:relative;inset:auto;width:100%;mask-image:linear-gradient(180deg,transparent,#000 12%);height:clamp(226px,62vw,339px);--edge:22px;margin-top:12px}
+  .landmarks::after {background:linear-gradient(0deg,rgba(2,20,32,.94),rgba(4,24,34,.52) 24%,transparent 48%),
+   linear-gradient(180deg,#0d4050 0,rgba(13,64,80,.25) 11%,transparent 23%)}
+  .landmark-bar,.landmark-index {left:20px;right:20px}
+  .landmark-name {font-size:clamp(21px,5.9vw,29px)}
+  .landmark-city {font-size:11px;letter-spacing:.14em;margin-bottom:5px}
+  .landmark-controls {gap:6px}
+  .landmark-controls button {width:38px;height:38px}
+  .landmark-index {gap:4px}
+}
+@media(max-width:380px) {
+  .mk-hero .mk-intro {padding:19px 14px 0}
+  .landmark-bar,.landmark-index {left:14px;right:14px}
+  .landmark-controls {gap:5px}
+  .landmark-controls button {width:36px;height:36px}
+  .landmark-name {font-size:19px}
+  .mk-hero .chips button {padding:7px 8px;font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .landmarks .landmark-photo {transition:none}
+}
+@media(min-width:701px) and (max-width:800px) {
+  .mk-hero .searchbar svg {display:none}
+  .mk-hero .searchbar .btn {padding-inline:14px}
+}
+@media(max-width:309px) {
+  .mk-hero .searchbar input::placeholder {font-size:12px}
+  .mk-hero .searchbar .btn {padding-inline:9px}
+}
