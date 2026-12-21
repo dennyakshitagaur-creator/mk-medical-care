@@ -194,6 +194,7 @@ button:disabled{opacity:.58;cursor:progress}
 #directory .hd-hospital:hover{border-color:#a3cec7}
 #directory .hd-location{gap:6px;color:var(--teal);font-weight:690;font-size:14px}
 #directory h3{margin:9px 0 13px;line-height:1.24;font-size:21px;font-weight:680;letter-spacing:-.02em;color:var(--navy)}
+#directory .hd-alt{margin:-7px 0 13px;line-height:1.4}
 #directory .hd-tags{display:flex;flex-wrap:wrap;gap:6px}
 #directory .hd-tags span{background:#eef4f6;padding:5px 9px;border-radius:7px;color:#355666;font-size:12.5px;font-weight:540;line-height:1.45}
 #directory .hd-tags .hd-match{background:#d3f5eb;color:#06574e;font-weight:700}
@@ -689,7 +690,7 @@ function renderTreatments(){
   $('#careSummary').innerHTML=`<span role="status">${hits.length} matching treatment${hits.length===1?'':'s'}${query?' for “'+esc(query)+'”':''}</span><button class="text-action" data-clear-care>Clear filters</button>`;
   $('#showAll').hidden=filter;$('#showAll').textContent=allCare?'Show fewer treatments':'View all '+treatments.length+' treatments';
   $('#prefBanner').hidden=!preferredSite;
-  $('#prefBanner').innerHTML=preferredSite?`<strong>Preferred hospital · ${esc(preferredSite.name)}, ${esc(preferredSite.city)}</strong><button type="button" data-rem-pref class="text-action">Remove preference</button>`:'';
+  $('#prefBanner').innerHTML=preferredSite?`<strong>Preferred hospital · ${esc(preferredSite.name.endsWith(', '+preferredSite.city)?preferredSite.name:preferredSite.name+', '+preferredSite.city)}</strong><button type="button" data-rem-pref class="text-action">Remove preference</button>`:'';
   $('#treatmentResults').innerHTML=list.map(t=>`<article class="care-choice">
     <div class="care-dept">${mkIcon(t.category)}<span>${esc(t.category)}</span></div><h3>${esc(t.name)}</h3>
     <div class="choice-links"><button class="text-action" data-info="${t.id}">Details</button><button type="button" class="btn secondary" data-browse="${t.id}">Find hospitals</button></div></article>`).join('')||'<div class="empty">Try a shorter name or choose a different specialty. You can also request a second opinion.</div>';
@@ -752,12 +753,13 @@ function initHospitalDirectory(){
     ['Bengaluru','Fortis Hospital, Bannerghatta Road','bangalore bg road karnataka','Neurosurgery|Cardiology|Urology|Orthopedics|Oncology|Transplant|ENT|Weight management|Gynecology|Plastic surgery|Neurology|Gastroenterology|Hematology|Pediatrics',f+'location/fortis-hospital-bg-road-bangalore',f+'doctors'],
     ['Chennai','Apollo Hospitals, Greams Road','madras tamil nadu','Cardiology|Orthopedics|Oncology|Urology|Gynecology|ENT|Weight management|Plastic surgery|Neurology|Gastroenterology|Pediatrics|Transplant',a+'hospitals/apollo-hospitals-greams-road-chennai',a+'doctors?f%5B0%5D=cities%3A12&f%5B1%5D=hospital%3A276758'],
     ['Gurugram','Fortis Memorial Research Institute','gurgaon haryana delhi ncr fmri','Transplant|Oncology|Cardiology|Orthopedics|Neurosurgery|Eye care|Urology|Dental|Gynecology|ENT|Weight management|Plastic surgery|Neurology|Gastroenterology|Hematology|Pediatrics',f+'location/fortis-memorial-research-institute-gurgaon',f+'doctors'],
+    ['Gurugram','Max Hospital, Gurugram','gurgaon haryana delhi ncr sushant lok 1 sector 43 max superspeciality max super specialty superspecialty','Orthopedics|Cardiology|Oncology|Urology|Transplant|Neurosurgery|Neurology|Gastroenterology|Hematology|ENT|Gynecology|Plastic surgery|Weight management|Pediatrics',x+'international/en/hospital/max-hospital-gurgaon',x+'find-a-doctor?hospital%5B0%5D=max-hospital-gurgaon','Max Super Speciality Hospital'],
     ['Hyderabad','Apollo Hospitals, Jubilee Hills','health city telangana','Fertility|ENT|Gynecology|Urology|Oncology|Cardiology|Orthopedics|Weight management|Plastic surgery|Neurology|Gastroenterology|Pediatrics|Transplant',a+'hospitals/apollo-health-city-jubilee-hills',a+'doctors?f%5B0%5D=cities%3A25&f%5B1%5D=hospital%3A276856'],
     ['Kolkata','Manipal Hospitals, Salt Lake','calcutta saltlake west bengal','Eye care|Oncology|Orthopedics|Neurosurgery|Cardiology|Gynecology|Urology|Dental|Weight management|Plastic surgery|ENT|Neurology|Gastroenterology|Hematology|Pediatrics',m+'saltlake/specialities/',m+'saltlake/doctors-list/'],
     ['Mumbai','Fortis Hospital, Mulund','bombay maharashtra','Cardiology|Transplant|Urology|Neurosurgery|Orthopedics|Oncology|Gastroenterology|Neurology',f+'location/fortis-hospital-mulund-mumbai',f+'doctors'],
     ['New Delhi','Max Super Speciality Hospital, Saket','delhi ncr max superspeciality','Orthopedics|Neurosurgery|Oncology|Cardiology|Urology|Transplant|Neurology|Gastroenterology|Hematology',x+'hospital-network/max-super-speciality-hospital-saket',x+'find-a-doctor?hospital%5B0%5D=max-super-speciality-hospital-saket'],
     ['Pune','Manipal Hospitals, Kharadi','maharashtra','Orthopedics|Dental|Fertility|Neurosurgery|Urology|Oncology|Cardiology|Gynecology|ENT|Eye care|Plastic surgery|Transplant|Weight management|Neurology|Gastroenterology|Hematology|Pediatrics',m+'kharadi/',m+'kharadi/doctors-list/']
-  ].map(([city,name,aliases,areas,site,doctors])=>({city,name,aliases,areas:areas.split('|'),site,doctors}));
+  ].map(([city,name,aliases,areas,site,doctors,alternateName=''])=>({city,name,aliases,alternateName,areas:areas.split('|'),site,doctors}));
   const labels={'Transplant':'Transplants','Weight management':'Bariatric surgery','Fertility':'Reproductive medicine','Eye care':'Ophthalmology'};
   const label=k=>labels[k]||k;
   const options=values=>values.map(s=>'<option value="'+esc(s)+'">'+esc(label(s))+'</option>').join('');
@@ -769,7 +771,7 @@ function initHospitalDirectory(){
   </header>
   <div class="hd-filters" role="search" aria-label="Hospital directory">
     <label>Search<input id="hd-query" type="search" autocomplete="off" maxlength="90" placeholder="Hospital, city or treatment"></label>
-    <label>City<select id="hd-city"><option value="">All cities</option>${options(facilities.map(h=>h.city))}</select></label>
+    <label>City<select id="hd-city"><option value="">All cities</option>${options([...new Set(facilities.map(h=>h.city))])}</select></label>
     <label>Department<select id="hd-area"><option value="">All departments</option>${options(depts)}</select></label>
   </div>
   <div class="hd-bar"><span id="hd-count" role="status" aria-live="polite"></span><button id="hd-reset" type="button">Clear filters</button></div>
@@ -785,7 +787,7 @@ function initHospitalDirectory(){
     const results=facilities.filter(h=>{
       if((city.value&&h.city!==city.value)||(area.value&&!h.areas.includes(area.value)))return false;
       const keys=treatments.filter(t=>h.areas.includes(t.category)).map(t=>t.name+' '+t.keywords).join(' ');
-      const search=clean([h.name,h.city,h.aliases,...h.areas,...h.areas.map(label),keys].join(' '));
+      const search=clean([h.name,h.city,h.aliases,h.alternateName,...h.areas,...h.areas.map(label),keys].join(' '));
       return terms.every(w=>search.includes(w));
     });
     const exact=treatments.find(t=>t.id===area.dataset.hdTreatment&&(!area.value||t.category===area.value));
@@ -793,7 +795,7 @@ function initHospitalDirectory(){
     cards.innerHTML=results.map(h=>{
       const ordered=area.value?[area.value,...h.areas.filter(k=>k!==area.value)]:h.areas;
       const specialties=ordered.map(k=>'<span'+(area.value===k?' class="hd-match"':'')+'>'+esc(label(k))+'</span>');
-      return `<article class="hd-hospital"><div class="hd-location">${pin}${esc(h.city)}</div><h3>${esc(h.name)}</h3>
+      return `<article class="hd-hospital"><div class="hd-location">${pin}${esc(h.city)}</div><h3>${esc(h.name)}</h3>${h.alternateName?'<div class="hd-alt minor">'+esc(h.alternateName)+'</div>':''}
       <div class="hd-tags">${specialties.slice(0,3).join('')}</div>
       <details><summary>More departments (${specialties.length-3})</summary><div class="hd-tags">${specialties.slice(3).join('')}</div></details>
       <div class="hd-links"><a href="${esc(h.site)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(h.name)} official profile, opens in a new tab">Hospital profile${arrow}</a>
