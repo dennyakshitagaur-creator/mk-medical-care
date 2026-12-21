@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+ <meta name="theme-color" content="#0d2940" />
+ <title>MK Medical Care | Global Patients. Trusted Indian Care.</title>
+ <meta name="description" content="Explore 28 treatments, find hospitals and doctors in eight Indian cities, and plan your medical trip to India with a downloadable checklist." />
+ <meta name="referrer" content="no-referrer">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; object-src 'none'; base-uri 'none'">
+ <style>
+:root{--navy:#0d2940;--navy2:#153f57;--teal:#0f8279;--cyan:#dff5f1;--gold:#edbf7c;--ink:#1d3547;--muted:#647e90;--line:#dce7ee;--bg:#f6f9fc;--white:#fff;--shadow:0 15px 45px rgba(13,41,64,.06)}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--teal);text-decoration:none}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.14}h1{letter-spacing:-.045em}h2{letter-spacing:-.035em}h3{letter-spacing:-.025em}small,.muted{color:var(--muted)}.container{width:min(1190px,calc(100% - 32px));margin:0 auto}.motto{padding:11px;text-align:center;background:var(--navy);color:#dbe9f0;font-weight:750;font-size:13px}.motto span{color:var(--gold)}.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.header-row{min-height:80px;display:flex;justify-content:space-between;align-items:center;gap:14px}.logo{display:flex;gap:12px;align-items:center;color:var(--navy)}.logo-icon{display:grid;place-items:center;flex:0 0 auto;border-radius:15px;width:48px;height:48px;background:linear-gradient(140deg,var(--teal),var(--navy));font:900 20px Georgia,serif;color:#fff;box-shadow:0 8px 20px rgba(15,130,121,.21)}.logo-words{font:800 clamp(18px,2.2vw,28px) Georgia,serif;white-space:nowrap}.logo-words em{color:var(--teal);font-weight:500}.logo-words small{display:block;font:800 9px system-ui,sans-serif;letter-spacing:1.4px;margin-top:3px}.header-actions{display:flex;align-items:center;gap:8px}.user-tag{background:#edf7f5;color:#186d66;padding:8px 12px;border-radius:100px;font-size:12px;font-weight:800;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.btn{border:0;border-radius:12px;background:#fff;font-weight:800;padding:12px 17px;color:var(--navy);transition:filter .16s}.btn:hover{filter:brightness(.97)}.btn.primary{color:#fff;background:var(--teal)}.btn.secondary{border:1px solid #d7e4ea;background:#fff;color:var(--navy)}.btn.text-btn,.btn.linkbtn{background:transparent;color:var(--teal)}.btn.fullwidth{width:100%}.tabs{display:flex;align-items:center;gap:8px;margin:20px auto 0;overflow:auto}.tab{border:1px solid var(--line);border-radius:12px;background:#fff;color:#4b697b;font-weight:800;padding:12px 18px;white-space:nowrap}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}.screen,.stage{display:none}.screen.active,.stage.active{display:block}.hero{margin-top:24px;border-radius:29px;padding:38px 40px;background:linear-gradient(117deg,#0c273d 15%,#175565 95%);color:#fff;display:grid;grid-template-columns:1.5fr .65fr;gap:22px;overflow:hidden}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.9px}.eyebrow.teal{color:var(--teal)}.hero h1{font-size:clamp(36px,4.5vw,61px);max-width:700px;margin:11px 0 14px}.hero h1 em{font-family:Georgia,serif;font-weight:500;color:#9ce5d8}.hero p{max-width:610px;color:#d6e6ed;font-size:16px}.searchbar{display:flex;gap:9px;margin:24px 0 16px;background:#fff;padding:8px;border-radius:16px;max-width:730px}.searchbar input{border:0;outline:0;flex:1;min-width:0;padding:9px 12px;color:var(--ink)}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid rgba(255,255,255,.29);background:rgba(255,255,255,.09);color:#e8f6f2;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:700}.hero-art{display:grid;place-content:center;position:relative}.hero-circle{width:205px;height:205px;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 45px rgba(255,255,255,.03),0 0 0 85px rgba(255,255,255,.02);border-radius:50%;display:grid;place-items:center}.hero-circle span{font-size:110px;color:#b4f2e4}.hero-note{position:absolute;bottom:2px;right:0;padding:13px 18px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.19);border-radius:15px;font-size:13px}.stepbar{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:24px 0}.step{display:flex;gap:9px;align-items:center;border-radius:13px;background:#fff;color:#7591a2;padding:13px 14px;font-weight:900;border:1px solid var(--line)}.step span{font-size:13px}.step.active{background:#edfaf7;color:var(--teal);border-color:#97d1c7}.stage{background:#fff;border:1px solid var(--line);border-radius:24px;padding:25px;margin-bottom:20px;box-shadow:var(--shadow)}.section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}.section-heading h2{font-size:clamp(24px,2.6vw,32px);margin:3px 0 5px}.section-heading p{color:var(--muted);margin:0}.cards{display:grid;gap:14px}.cards.triple{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.double{grid-template-columns:repeat(2,minmax(0,1fr))}.card{border:1px solid var(--line);border-radius:19px;padding:20px;background:#fff;box-shadow:0 6px 20px rgba(13,41,64,.025)}.card h3{font-size:20px;margin-bottom:8px}.card p{color:var(--muted);font-size:14px}.card.selected{background:#f4fffb;border-color:#78cabc;box-shadow:0 12px 27px rgba(15,130,121,.07)}.card .bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}.tag{display:inline-block;padding:6px 10px;background:#eaf7f3;border-radius:24px;color:#11786c;font-size:12px;font-weight:850}.price{font-size:27px;color:var(--navy);font-weight:900;letter-spacing:-.04em}.hospital{background:#f5f9fb;border-radius:11px;padding:10px 12px;margin-top:12px;font-size:13px;color:#496576}.two-column{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}.stack{display:grid;gap:17px}.panel{border:1px solid var(--line);border-radius:20px;padding:21px;background:#fff}.panel h3{margin-bottom:12px}.panel p{color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-grid .wide{grid-column:1 / -1}.form-grid label,.auth-box label,.field{display:grid;gap:7px;font-weight:750;color:#38556a;font-size:14px}input,textarea,select{border:1px solid #d5e3eb;border-radius:11px;padding:11px 13px;background:#fff;color:var(--ink);width:100%;min-width:0}input:focus,textarea:focus,select:focus{outline:3px solid #dcf5ef;border-color:var(--teal)}textarea{resize:vertical}.checkbox-line{display:flex!important;gap:10px;align-items:start}.checkbox-line input{width:auto;margin-top:5px}.rate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.rate-grid label{font-size:13px}.summary{background:#f7fbfc;border:1px solid var(--line);padding:23px;border-radius:20px;align-self:start}.summary h3{font-size:24px}.rowline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #d5e5e9;padding:10px 0;font-size:14px}.rowline strong{font-weight:900}.rowline.total{font-size:19px;color:var(--teal)}.navigation{display:flex;justify-content:flex-end;gap:12px;margin-top:23px}.notice{padding:13px 16px;border-radius:13px;background:#e9f7f2;border:1px solid #cde9df;color:#26675e;font-size:14px;margin:13px 0}.notice.error{color:#a23d45;background:#fff1f3;border-color:#f0d1d5}.notice.subtle{background:#f4f8fc;color:#526d7f;border-color:#e0eaf1}.global-notice{position:sticky;top:80px;z-index:18}.setup-banner{padding:14px;text-align:center;color:#744f1a;background:#fff4d7}.dashboard-banner{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:18px;border-radius:24px;padding:30px 35px;background:linear-gradient(110deg,var(--navy),#145f68);color:#fff}.dashboard-banner h1{font-size:clamp(28px,4vw,49px);margin:9px 0}.dashboard-banner p{color:#dbeaf1;max-width:730px}.banner-icon{font-size:80px;color:#a1e4d5;opacity:.8}.section-spacer{margin-top:32px}.empty{padding:25px;text-align:center;border:1px dashed #cbdde6;border-radius:17px;background:#fbfdfe;color:var(--muted);grid-column:1 / -1}.muted{color:var(--muted)}.option-line{padding:14px 0;border-bottom:1px solid #e5eef2;display:grid;gap:8px}.option-line:last-child{border:0}.option-line label{display:flex;gap:8px;align-items:center;font-weight:800}.option-line input[type=checkbox]{width:auto}.option-line input[type=number]{max-width:110px}.success-panel{text-align:center;padding:30px}.success-panel h2{font-size:35px}.success-icon{width:76px;height:76px;margin:0 auto 16px;display:grid;place-items:center;border-radius:50%;background:var(--teal);color:#fff;font-size:36px}.footer-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:22px}footer{background:var(--navy);color:#fff;margin-top:60px;padding:30px 0}footer p,footer .footer-disclaimer{color:#c4dbe6;font-size:13px}.auth-dialog{padding:0;border:0;border-radius:21px;max-width:430px;width:calc(100vw - 25px);box-shadow:0 20px 85px rgba(0,0,0,.2)}.auth-dialog::backdrop{background:rgba(13,41,64,.56)}.auth-box{position:relative;background:#fff;padding:27px;display:grid;gap:15px}.auth-box h2{font-size:31px;margin:0}.auth-box p{margin:0}.close{position:absolute;right:20px;top:17px;background:#f4f7f9;border:0;border-radius:50%;width:35px;height:35px;font-size:24px}.sr-only{position:absolute;left:-10000px}code{font-family:ui-monospace,monospace}#adminWorkspace,#agencyWorkspace{margin-bottom:35px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-art{display:none}.cards.triple{grid-template-columns:repeat(2,1fr)}.two-column{grid-template-columns:1fr}.rate-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.container{width:calc(100% - 20px)}.motto{font-size:11px}.header-row{min-height:70px}.logo-words{font-size:18px}.logo-words small{font-size:7px;letter-spacing:.6px}.logo-icon{width:39px;height:39px;font-size:16px}.user-tag{display:none}.header-actions .btn{padding:9px 11px;font-size:12px}.hero{margin-top:17px;padding:26px 19px}.hero h1{font-size:35px}.searchbar{flex-direction:column}.stepbar{gap:4px}.step{padding:9px 5px;justify-content:center;font-size:12px}.step span{display:none}.stage{padding:18px 14px}.cards.triple,.cards.double,.form-grid,.rate-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.section-heading{flex-wrap:wrap}.dashboard-banner{padding:22px}.banner-icon{display:none}.footer-grid{grid-template-columns:1fr}.navigation{flex-wrap:wrap}.navigation .btn{flex:1}}
+/* Personalized patient experience */
+.patient-welcome{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:18px;padding:19px 24px;border-radius:19px;background:linear-gradient(110deg,#edfaf7 5%,#fff 90%);border:1px solid #cae6df;box-shadow:0 7px 24px rgba(15,130,121,.035)}
+.patient-welcome .welcome-eyebrow{color:#0e766d;font-weight:850;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.patient-welcome h2{color:#103748;font-size:clamp(21px,2.3vw,29px);margin:4px 0 5px;overflow-wrap:anywhere}
+.patient-welcome p{margin:0;color:#58717f;font-size:13px}
+.welcome-role{white-space:nowrap;padding:7px 13px;border-radius:100px;background:#d9f3ed;color:#11685f;font-weight:850;font-size:12px}
+.user-tag{max-width:230px}
+@media(max-width:650px){.header-row{flex-wrap:wrap;gap:7px;padding:12px 0}.header-actions{min-width:0;margin-left:auto;gap:5px}.user-tag{display:inline-block;max-width:140px;padding:7px 9px;font-size:11px}.patient-welcome{margin-top:14px;padding:16px 17px;gap:10px;align-items:flex-start}.patient-welcome h2{font-size:22px}.welcome-role{font-size:10px;padding:6px 9px}.patient-welcome p{font-size:12px}}
+/* MK Medical Care • International patient portal */
+:root{--navy:#0b3044;--navy2:#174f63;--teal:#08786f;--cyan:#dff5ef;--gold:#fed698;--ink:#113548;--muted:#526e7c;--line:#dce7e6;--bg:#f6f9f8;--shadow:0 10px 32px rgba(13,47,62,.045)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.motto{font-size:12px;letter-spacing:.07em;font-weight:650;padding:8px 12px;color:#e5f6f3}
+.motto span{margin-left:5px;letter-spacing:.03em}
+.logo-words{font-size:clamp(21px,2.35vw,31px);letter-spacing:-.04em}
+.logo-words small{font-size:9px;letter-spacing:.155em;color:var(--muted)}
+.logo-icon{background:linear-gradient(136deg,#12847b,#0a485d);border-radius:15px 15px 15px 4px;letter-spacing:-.07em}
+.logo-words em{font-weight:600}
+.header-actions .btn{padding-inline:22px}
+#authTop{color:white;background:var(--teal);border-color:var(--teal)}
+.tabs{gap:clamp(16px,3vw,42px);margin-top:5px;border-bottom:1px solid #cededc;scrollbar-width:thin}
+.tab,.tab.active{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);font-size:15px;font-weight:600;padding:14px 1px 12px}
+.tab.active{border-color:var(--teal);color:var(--teal);font-weight:750}
+.tab:hover,.btn.linkbtn:hover{color:var(--teal)}
+.btn{font-weight:650;border-radius:11px}
+.btn.primary:hover,#authTop:hover{background:#05675f}
+.btn.secondary:hover{border-color:#8fbfbd}
+:where(.btn,.tab,.chips button,a,summary):focus-visible{outline:3px solid #57bcbb;outline-offset:3px}
+.mk-hero{margin-top:22px;display:block;position:relative;isolation:isolate;padding:clamp(33px,3.5vw,47px) clamp(28px,4vw,53px);border-radius:25px;background:radial-gradient(ellipse at 90% 78%,#298784 0%,#175869 31%,transparent 64%),linear-gradient(119deg,#082638,#0c3c54 65%,#0d4355);box-shadow:0 8px 23px #0934490b}
+.mk-hero .mk-landscape{display:block;width:49%;position:absolute;bottom:0;right:0;height:auto;pointer-events:none;z-index:-1}
+.mk-intro{min-width:0;width:57%}
+.mk-private{color:#baf2e3;letter-spacing:.14em;display:inline-flex;gap:8px;align-items:center;font-size:11px;font-weight:750;text-transform:uppercase}
+.mk-hero h1{font-weight:610;letter-spacing:-.052em;text-wrap:balance;font-size:clamp(42px,5vw,64px);line-height:1.03;margin:13px 0 15px}
+.mk-hero h1 em{font-size:1.12em;font-weight:500;color:var(--gold);letter-spacing:-.04em}
+.mk-hero p{font-size:clamp(15px,1.3vw,17px);color:#d5e9ef;line-height:1.55;margin:0;max-width:56ch;text-wrap:pretty}
+.mk-hero p strong{color:#fff7e6;white-space:nowrap;font-weight:700}
+.mk-hero .searchbar{align-items:center;flex-direction:row;padding:6px 6px 6px 17px;gap:10px;max-width:590px;border-radius:14px;box-shadow:0 6px 20px #011d2929;margin:23px 0 15px}
+.mk-hero .searchbar svg{flex:none;color:#54717e}
+.mk-hero .searchbar input{padding:9px 0;outline:none;min-width:0;flex:1;line-height:1.3;font-size:16px}
+.mk-hero .searchbar input::placeholder{color:#617785;opacity:1}
+.mk-hero .searchbar:focus-within{outline:3px solid #64d4c7;outline-offset:2px}
+.mk-hero .searchbar .btn{padding:12px 27px;line-height:1.4;border-radius:10px}
+.mk-hero .chips{gap:7px}
+.mk-hero .chips button{background:#ffffff08;border:1px solid #daeef44f;color:#ecf8fb;font-size:12px;font-weight:550;line-height:1.4;padding:8px 12px}
+.mk-hero .chips button:hover,.mk-hero .chips button:focus-visible{background:#e0f4ef;color:var(--navy)}
+.stage,.panel,.card,.summary,.patient-welcome{min-width:0}
+.stage,.card,.panel{overflow-wrap:anywhere}
+.stage,.dashboard-banner{border-radius:21px}
+.cards .card{border-radius:17px}
+.card h3{color:var(--navy);font-weight:700}
+.card .tag{font-weight:700}
+#treatmentResults .card{transition:border-color .18s,box-shadow .18s}
+#treatmentResults .card:hover{border-color:#a6d6cc;box-shadow:0 5px 20px #184a460a}
+.form-grid>*{min-width:0}
+.form-grid label,.auth-box label,.field{font-weight:650}
+input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
+@media(max-width:1000px) and (min-width:701px){
+  .mk-hero .mk-landscape{width:52%;right:-2%;bottom:auto;top:50%;transform:translateY(-50%);mask-image:linear-gradient(0deg,transparent,#000 15%)}
+  .mk-intro{width:56%}
+  .mk-hero .searchbar .btn{padding-inline:20px}
+  .mk-hero .chips{gap:6px}
+  .mk-hero .chips button{font-size:11.5px;padding:7px 10px}
+}
+@media(max-width:700px){
+  .mk-hero{margin-top:16px;padding:24px 20px 22px;border-radius:20px;background:linear-gradient(153deg,#09283c,#104f60)}
+  .mk-intro{width:100%}
+  .mk-private{font-size:10.5px;letter-spacing:.1em;gap:6px}
+  .mk-hero h1{margin:16px 0 23px;line-height:1.05;font-size:clamp(28px,7.5vw,46px)}
+  .mk-hero p{font-size:15px;line-height:1.48;max-width:100%}
+  .mk-hero .mk-landscape{width:clamp(143px,45%,224px);top:16px;right:-2%;bottom:auto;mask-image:linear-gradient(0deg,transparent 0%,#000 18%)}
+  .mk-hero .searchbar{margin:19px 0 13px;padding:5px 5px 5px 11px;gap:7px}
+  .mk-hero .searchbar .btn{padding:12px 16px;font-size:14px}
+  .mk-hero .searchbar svg{width:17px}
+  .mk-hero .chips{gap:6px}
+  .mk-hero .chips button{font-size:12px;padding:7px 10px}
+  .motto{font-size:10.5px;letter-spacing:.03em;padding:7px 5px}
+  .motto span{margin-left:2px;letter-spacing:.01em}
+  .tabs{justify-content:space-between;gap:8px;margin-top:0}
+  .tab,.tab.active{font-size:clamp(11px,3.1vw,14px);padding:12px 0 10px;letter-spacing:-.015em}
+  .logo{gap:8px}
+  .logo-words{font-size:clamp(18px,5vw,23px)}
+  .logo-words small{font-size:clamp(6.6px,1.8vw,8px);letter-spacing:.08em}
+  .header-actions .btn{padding:10px 15px}
+  .header-row{min-height:66px}
+  .card,.panel,.summary{padding:17px}
+}
+@media(max-width:430px){
+  .mk-hero .mk-landscape{top:20px}
+  .mk-hero .searchbar input{font-size:16px}
+  .mk-hero .searchbar input::placeholder{font-size:13px}
+  .mk-hero .chips button{font-size:11.5px;padding:8px 10px}
+  .mk-hero .chips{gap:5px 6px}
+}
+@media(max-width:360px){
+  .mk-hero{padding:20px 14px}
+  .mk-private{font-size:9px}
+  .mk-hero h1{font-size:25px}
+  .mk-hero .mk-landscape{top:21px}
+  .mk-hero .searchbar .btn{padding-inline:14px}
+  .mk-hero .searchbar svg{display:none}
+  .tabs{gap:5px}
+  .tab,.tab.active{font-size:10.5px}
+  .motto{font-size:9.5px}
+  .header-actions .btn{padding-inline:10px}
+}
+
+body{overflow-wrap:anywhere}
+#pStep1,#pStep2,#pStep3,#pStep4,#tracker,.profile-editor{margin-top:22px}
+#tracker{margin-bottom:48px}
+#patientScreen .stage,#tracker,.case-card{scroll-margin-top:100px}
+.form-grid>*{min-width:0}
+.panel,.card,.summary,.two-column>*,.stack>*{min-width:0}
+.case-card,.uploadbox,.profile-editor{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,26px)}
+.case-card h3,.case-card h4{margin:0}
+.case-card .meta,.quote-time,.case-card small,.minor{color:#496479;font-size:14px}
+.meta{margin:7px 0 12px}
+.case-card .review-top,.file-row,.review-tools,.case-buttons,.offer-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.review-tools,.case-buttons{justify-content:flex-start;margin-top:14px}
+.case-card .case-title{font-size:clamp(20px,2.3vw,26px)}
+.panel h2,h3{line-height:1.25}
+.case-card .hospital{margin-bottom:12px}
+.stage .hospital,.quote-note,.case-card .medical,.review-copy{white-space:pre-line;overflow-wrap:anywhere}
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:14px;margin-top:12px}
+.offer-panel{background:linear-gradient(135deg,#f0fbf9,#fff);border:1px solid #b4dfd7;border-radius:17px;padding:18px;align-self:start}
+.offer-panel p{font-size:14px;color:#395768;margin:7px 0 11px}
+.offer-panel .price{font-size:26px;margin:10px 0;color:#075f59}
+.tag.amber,.attention{background:#fff2d7;color:#774a08}
+.tag.ready{background:#d2f4e9;color:#0c6056}
+.uploadbox{background:#f6fafb;border-style:dashed;border-color:#91bbbb}
+.uploadbox small,.form-grid small{font-weight:500;font-size:14px;line-height:1.5}
+.uploadbox input{padding:10px;max-width:100%;background:white;min-width:0}
+.uploadbox input::file-selector-button{padding:10px 15px;margin-right:12px;background:#e4f5f1;border-radius:9px;color:#075f59;font-weight:700;border:0;cursor:pointer}
+.file-row{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.form-error{color:#992937;font-size:15px;font-weight:650}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal);flex:none}
+.field,.work-dialog .checkbox-line,.booking-update .checkbox-line{margin-top:13px}
+fieldset{border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}
+legend{font-size:16px;font-weight:bold}
+details>summary{cursor:pointer;color:#105965;font-weight:750;padding:9px 0}
+details p{margin-top:6px}
+.profile-editor>summary{font-size:20px}
+.work-dialog{position:fixed;padding:0;border:0;width:720px;max-width:calc(100% - 26px);border-radius:22px;max-height:90dvh;color:var(--navy);box-shadow:0 24px 80px #132a4545}
+.work-dialog::backdrop{background:rgba(10,35,50,.56)}
+.dialog-wrap{padding:clamp(18px,4vw,30px);position:relative}
+.dialog-wrap .close{position:absolute;top:15px;right:16px;border-radius:50%;width:36px;height:36px;border:none;background:#edf4f5;color:var(--navy);font-size:23px}
+.dialog-wrap h2{padding-right:30px;line-height:1.2}
+.work-dialog .form-grid{margin-top:12px}
+.inline-error{font-size:14px;color:#9d273f}
+.section-spacer{margin-bottom:15px}
+button:disabled{opacity:.58;cursor:progress}
+#patientWelcome{margin-bottom:16px;flex-wrap:wrap}
+#stepbar[hidden],.screen[hidden],[hidden]{display:none!important}
+#specialties .checkbox-line{display:flex!important;align-items:center;font-weight:550}
+.btn:focus-visible,summary:focus-visible{outline:3px solid #e7af50;outline-offset:3px}
+@media(max-width:670px){.form-grid,.cards.double,.two-column{grid-template-columns:minmax(0,1fr)}.navigation .btn{min-width:115px} .btn{font-size:14px;min-height:40px}.case-buttons .btn{width:100%}.case-card .review-top{gap:4px}.file-row{gap:4px}.work-dialog input,.work-dialog textarea,.form-grid input:not([type=checkbox]),.form-grid textarea,.field select{font-size:16px}}
+@media print{.btn,.tabs,.hero,.global-notice,.navigation,.site-header,#discovery,dialog{display:none!important}}
+.global-notice{position:static}
+.user-tag{max-width:min(395px,36vw)}
+@media(max-width:670px){
+  .user-tag{max-width:calc(100vw - 118px)}
+  #patientScreen .stage,#tracker,.case-card,#discovery,.form-error{scroll-margin-top:126px}
+}
+
+
+#directory{scroll-margin-top:130px;min-width:0;color:var(--ink);margin:28px auto 32px;font-family:inherit}
+#directory .hd-overline{font-size:11px;font-weight:750;letter-spacing:.15em;color:var(--teal);text-transform:uppercase}
+#directory h2{font-size:clamp(25px,3.1vw,39px);line-height:1.15;font-weight:690;letter-spacing:-.04em;margin:7px 0 10px;color:var(--navy)}
+#directory p{margin:4px 0;color:var(--muted);font-size:15px;line-height:1.52}
+#directory .hd-filters{display:grid;grid-template-columns:1.3fr .9fr 1fr;background:#e7f3f0;border:1px solid #d2e7e2;padding:18px;border-radius:16px;gap:14px;margin-top:22px}
+#directory .hd-filters label{display:grid;gap:6px;font-size:13px;min-width:0;font-weight:680}
+#directory :is(input,select){height:47px;color:var(--navy);font-weight:400;width:100%;min-width:0;max-width:100%;padding:10px 12px;font-size:16px;border:1px solid #bdd4cf;border-radius:10px;background:#fff}
+#directory .hd-bar,#directory .hd-links,#directory .hd-location{display:flex;align-items:center;flex-wrap:wrap}
+#directory .hd-bar{gap:5px 14px;justify-content:space-between;font-size:15px;font-weight:680;padding:5px 0}
+#directory #hd-reset{background:none;border:0;color:#076960;font-weight:650;font-size:14px;min-height:42px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
+#directory .hd-info{color:#485e69;padding:1px 12px;margin:0 0 18px;border-left:3px solid #ecc17f;font-size:14px;line-height:1.55}
+#directory #hd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+#directory .hd-hospital,#directory .hd-empty{padding:clamp(17px,1.8vw,25px);background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
+#directory .hd-empty{grid-column:1/-1}
+#directory .hd-hospital{height:100%;display:flex;flex-direction:column}
+#directory .hd-hospital:hover{border-color:#a3cec7}
+#directory .hd-location{gap:6px;color:var(--teal);font-weight:690;font-size:14px}
+#directory h3{margin:9px 0 13px;line-height:1.24;font-size:21px;font-weight:680;letter-spacing:-.02em;color:var(--navy)}
+#directory .hd-tags{display:flex;flex-wrap:wrap;gap:6px}
+#directory .hd-tags span{background:#eef4f6;padding:5px 9px;border-radius:7px;color:#355666;font-size:12.5px;font-weight:540;line-height:1.45}
+#directory .hd-tags .hd-match{background:#d3f5eb;color:#06574e;font-weight:700}
+#directory details{margin:3px 0 13px;padding:0;border:0;background:none}
+#directory summary{font-size:13px;color:#366075;cursor:pointer;padding:10px 0;line-height:1.5;font-weight:640}
+#directory .hd-links{border-top:1px solid #e8efee;gap:0 15px;padding:4px 0;margin-top:auto;justify-content:space-between}
+#directory .hd-links a{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:#076960;text-decoration:none;min-height:44px;font-weight:640}
+#directory .hd-links a:hover{text-decoration:underline;text-underline-offset:4px}
+#directory .hd-hospital button{display:flex;justify-content:space-between;font-size:14px;align-items:center;gap:8px;width:100%;padding:12px 15px;background:#f1faf7;border:1px solid #beddd8;color:#08695e;line-height:1.4;min-height:45px;white-space:normal}
+#directory .hd-hospital button:hover{background:#dff5ef;color:#074e46}
+#directory :is(button,a,summary,select,input):focus-visible{outline:3px solid #4bbaa8;outline-offset:2px}
+@media(max-width:1020px){#directory #hd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#directory #hd-cards{grid-template-columns:minmax(0,1fr)}#directory .hd-filters{grid-template-columns:minmax(0,1fr);padding:14px;gap:10px;margin-top:16px}#directory .hd-hospital{height:auto}#directory .hd-links a{font-size:13px}#directory .hd-links{column-gap:8px}#directory h3{font-size:20px}#directory .hd-bar{font-size:14px}}
+#directory .hd-overline{display:inline-flex;gap:7px;align-items:center}
+
+#journey{--guide-space:clamp(20px,3.3vw,38px);overflow-wrap:anywhere}
+#journey :is(section,details){scroll-margin-top:145px}
+#journey>section{margin-block:clamp(36px,5vw,64px)}
+#journey h2{font-size:clamp(26px,3.3vw,37px);margin:6px 0 19px;text-wrap:balance;color:var(--navy)}
+#journey h3{font-size:clamp(19px,2.3vw,23px);margin:0 0 14px;line-height:1.2}
+#journey p{color:var(--muted);line-height:1.6;max-width:70ch;font-size:15px}
+#journey .trip-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(258px,1fr);gap:18px}
+#journey .trip-list,#journey aside,#journey #aboutMK{display:flex;flex-direction:column;padding:var(--guide-space);background:white;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+#journey .trip-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#edf4f2;border-radius:13px;margin-bottom:24px}
+#journey .trip-switch button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:680;border:none;border-radius:10px;background:transparent;padding:13px 4px;color:var(--navy)}
+#journey .trip-switch button span{color:var(--teal);font-size:11px;letter-spacing:.05em}
+#journey .trip-switch [aria-pressed="true"]{background:var(--teal);color:white}
+#journey .trip-switch [aria-pressed="true"] span{color:#c7f9e7}
+#journey .trip-panel label{display:flex;align-items:flex-start;gap:13px;cursor:pointer;color:#274a5a;line-height:1.5;padding:12px 0;font-size:15px}
+#journey .trip-panel label+label,#journey details{border-top:1px solid var(--line)}
+#journey .trip-panel input{margin:2px 0 0;padding:0;height:19px;width:19px;flex:none}
+#journey .trip-panel input:checked+span{color:#197165;text-decoration:line-through;text-decoration-color:#87c4b6}
+#journey .trip-progress{display:flex;align-items:center;gap:15px;color:var(--teal);font-size:13px;font-weight:700;margin-top:auto;padding-top:15px}
+#journey progress{min-width:35px;width:0;flex:1;height:8px;accent-color:var(--teal);appearance:none;border:0;border-radius:12px;overflow:hidden;background:#e9f2ef}
+#journey progress::-webkit-progress-bar{background:#e9f2ef}
+#journey progress::-webkit-progress-value{background:var(--teal)}
+#journey progress::-moz-progress-bar{background:var(--teal)}
+#journey aside{background:linear-gradient(148deg,#0a3044,#105966);border:0;color:white}
+#journey aside h3{margin-top:21px;color:white}
+#journey aside svg,#journey aside a{color:var(--gold)}
+#journey aside p,#journey aside small{color:#e2f4f3}
+#journey .trip-links{display:flex;flex-wrap:wrap;gap:0 22px}
+#journey aside a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:650}
+#journey .trip-download{margin-top:auto;padding-top:26px}
+#journey .trip-download button{background:white;color:var(--navy);width:100%}
+#journey .trip-download small{display:block;font-size:12px;line-height:1.55;margin-top:10px}
+#journey #questions,#journey #aboutMK{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:var(--guide-space);align-items:start}
+#journey #aboutMK{grid-template-columns:1fr 1fr;background:#eef7f4}
+#journey details:last-child{border-bottom:1px solid var(--line)}
+#journey summary{display:flex;justify-content:space-between;align-items:center;list-style:none;gap:15px;padding:17px 0;font-weight:650;line-height:1.4;color:var(--navy)}
+#journey summary::-webkit-details-marker{display:none}
+#journey summary::after{content:'+';font:400 22px/1 system-ui;color:var(--teal)}
+#journey details[open] summary::after{content:'−'}
+#journey details p{margin:0 0 18px}
+#journey :is(button,a,input,summary):focus-visible{outline:3px solid #d59435;outline-offset:3px}
+@media(max-width:880px){
+  #journey .trip-grid,#journey #questions,#journey #aboutMK{grid-template-columns:minmax(0,1fr)}
+  #journey .trip-download button{max-width:280px}
+}
+@media(max-width:580px){
+  #journey .trip-switch button{font-size:12px;gap:3px;flex-direction:column;padding:9px 3px;line-height:1.35}
+  #journey .trip-switch{margin-inline:-6px;gap:2px}
+  #journey .trip-panel label{font-size:14px;gap:9px}
+  #journey .trip-list,#journey aside,#journey #aboutMK{border-radius:18px;padding:20px 16px}
+  #journey .trip-grid{gap:12px}
+  #journey summary{font-size:15px}
+}
+
+:is(#patientHelp,#adminHelp){min-width:0;scroll-margin-top:130px}
+:is(#patientHelp,#adminHelp) .help-desk{padding:0;border:1px solid #c8ddda;border-radius:18px;background:white;overflow-wrap:anywhere;overflow:hidden;margin:20px 0}
+:is(#patientHelp,#adminHelp) .help-desk>summary{cursor:pointer;display:flex;gap:10px;align-items:center;background:#eef9f6;padding:18px 20px;font-weight:750;font-size:17px;line-height:1.25;color:var(--navy)}
+:is(#patientHelp,#adminHelp) .help-desk>summary::-webkit-details-marker{display:none}
+:is(#patientHelp,#adminHelp) .help-desk>summary:after{content:'';border:solid #08746c;border-width:0 2px 2px 0;flex:0 0 8px;height:8px;transform:rotate(45deg);margin:0 3px 3px 2px}
+:is(#patientHelp,#adminHelp) .help-desk[open]>summary:after{transform:rotate(225deg);margin-bottom:-3px}
+:is(#patientHelp,#adminHelp) .help-count{color:#09655e;background:white;border-radius:14px;font-size:12px;margin-left:auto;flex:0 1 auto;padding:6px 10px;text-align:center}
+:is(#patientHelp,#adminHelp) .help-content{padding:clamp(14px,3vw,24px)}
+:is(#patientHelp,#adminHelp) .help-content>p{margin:0 0 18px;font-size:15px;color:#48677b;max-width:78ch}
+:is(#patientHelp,#adminHelp) .help-content small{font-size:13px;font-weight:450;color:#4e6672;display:block;line-height:1.45}
+:is(#patientHelp,#adminHelp) .help-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+:is(#patientHelp,#adminHelp) .help-thread form .help-actions{margin-top:10px}
+:is(#patientHelp,#adminHelp) .help-status{color:#086861;font-size:14px}
+:is(#patientHelp,#adminHelp) .help-failure{color:#a1302e}
+#patientHelp .help-content>h3{margin:28px 0 12px}
+:is(#patientHelp,#adminHelp) .help-threads{display:grid;gap:14px;grid-template-columns:1fr;font-size:15px;color:#405e70}
+:is(#patientHelp,#adminHelp) .help-thread{min-width:0;border:1px solid #dbe7e6;border-radius:14px;padding:16px;color:#14344a}
+:is(#patientHelp,#adminHelp) .help-head{display:flex;gap:5px 12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:6px;font-size:16px}
+:is(#patientHelp,#adminHelp) .help-head span{font-weight:700;font-size:12px;background:#fff5dd;color:#82550e;padding:5px 10px;border-radius:20px}
+:is(#patientHelp,#adminHelp) .help-caption{font-size:13px;color:#506b7b}
+:is(#patientHelp,#adminHelp) .help-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+:is(#patientHelp,#adminHelp) .help-answer{background:#eff8f6;border-radius:10px;padding:12px 15px;color:#104b48}
+:is(#patientHelp,#adminHelp) :is(label,select,input,textarea){min-width:0;max-width:100%}
+@media(max-width:670px){
+  :is(#patientHelp,#adminHelp) .help-desk>summary{padding:14px 12px;font-size:15px}
+  :is(#patientHelp,#adminHelp) .help-count{font-size:11px;padding:6px 7px;max-width:42%}
+  :is(#patientHelp,#adminHelp) .help-thread{padding:12px}
+  :is(#patientHelp,#adminHelp) :is(input,textarea,select){font-size:16px}
+  :is(#patientHelp,#adminHelp) .help-actions .btn{width:100%}
+}
+
+.header-row{gap:16px}
+#careNav,.foot-links,.foot-links nav,.fast-links,.care-dept,.choice-links,.care-end,.care-query,.pref-banner,.contact-band,.path-items,.header-actions{display:flex;align-items:center}
+#careNav{gap:clamp(14px,2.1vw,34px);margin:auto}
+#careNav button,.text-action,.foot-links button,#menuBtn{background:transparent;border:0;padding:8px 0;font-size:15px;color:var(--navy);font-weight:650;line-height:1.4}
+#careNav .help-link,.text-action{color:#06736b}
+#careNav button:hover,.text-action:hover,.foot-links button:hover{text-decoration:underline;text-underline-offset:5px}
+#menuBtn{display:none}
+#userTag{border:0;max-width:min(18vw,260px);font-size:14px}
+.header-row:has(#authTop[hidden]) #careNav{gap:15px}
+.header-actions #logoutBtn{padding-left:5px;padding-right:5px;font-size:14px}
+.motto{font-size:13px;letter-spacing:.055em}
+.mk-private,.eyebrow,.mk-hero .chips button{font-size:13px}
+.logo-words small{font-size:10px}
+.logo-words{font-size:clamp(22px,2.05vw,31px)}
+#directory,#journey section,#contactMK,#patientHelp,.preference-fields,.form-error{scroll-margin-top:115px}
+#patientHelp,#adminHelp{margin-bottom:20px}
+#contactMK{background:linear-gradient(123deg,#0b3449,#0c5a61);color:#fff;padding:clamp(20px,4vw,44px);border-radius:22px;margin-top:38px;gap:24px;justify-content:space-between}
+#contactMK h2{color:#fff;margin-top:5px}
+#contactMK p{color:#d4eced;line-height:1.5;margin:6px 0 0}
+.contact-actions{min-width:190px}
+#contactMK .btn{width:100%;background:#f9d7a4}
+#publicChannels{margin-top:14px;max-width:270px;display:grid;gap:5px}
+#publicChannels a{font-size:15px;color:#fff;font-weight:650;text-decoration:underline}
+#publicChannels small{color:#d1efee;font-size:14px}
+.foot-links{justify-content:space-between;border-top:1px solid #ffffff33;margin-top:22px;padding-top:17px;flex-wrap:wrap;gap:16px}
+.foot-links nav,.foot-links .tabs{flex-wrap:wrap;gap:12px 20px;margin:0;border:0}
+.foot-links button,.foot-links .tab.active{border:0;background:none;font-size:14px;color:#cfebe8;padding:5px 0}
+.foot-links .tab:hover{color:#fff}
+.fast-links{gap:0;background:white;box-shadow:var(--shadow);border:1px solid var(--line);border-radius:18px;margin-top:18px;padding:21px 0}
+.fast-links button{display:flex;flex:1;align-items:center;gap:15px;padding:4px clamp(16px,2.7vw,46px);background:none;text-align:left;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.02em;color:var(--navy);border:0}
+.fast-links button+button{border-left:1px solid var(--line)}
+.fast-links small{display:block;color:var(--muted);font-size:14px;font-weight:450;letter-spacing:0;margin-top:4px}
+[data-pic]{display:grid;place-items:center;color:#08776f;background:#e2f5f1;border-radius:15px;width:48px;height:48px;flex:none}
+.fast-links button:nth-child(2) [data-pic]{color:#85541c;background:#fff2df}
+.fast-links button:nth-child(3) [data-pic]{color:#375883;background:#e7f0fa}
+.fast-links button:hover span:last-child{color:var(--teal)}
+.fast-links button:hover [data-pic]{outline:2px solid #9cd7d4}
+#pStep1{border:0;box-shadow:none;background:none;padding:0;margin-top:42px}
+#pStep1 h2,.care-path h2{font-size:clamp(28px,3.3vw,40px);line-height:1.12;letter-spacing:-.046em}
+#pStep1 .section-heading{align-items:center}
+.filter-care{width:230px}
+select{appearance:none;padding-right:38px!important;background:#fff url("data:image/svg+xml,%3Csvg fill='none' stroke='%23236263' stroke-width='1.7' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/19px!important}
+.care-choice{display:flex;flex-direction:column;min-width:0;background:#fff;padding:23px;border:1px solid #d8e6e5;border-radius:18px;box-shadow:0 3px 16px #134d5604}
+.care-choice:hover{box-shadow:var(--shadow);border-color:#9ccfcc}
+.care-dept{gap:10px;color:#076c65;font-size:14px;font-weight:650}
+.care-choice:nth-child(3n+2) .care-dept{color:#934b39}
+.care-choice:nth-child(3n) .care-dept{color:#435c93}
+.care-choice h3{font-size:22px;letter-spacing:-.04em;margin:15px 0 23px}
+.choice-links{justify-content:space-between;margin-top:auto;gap:9px}
+.choice-links .btn{font-size:14px;color:#096961;background:#f0f9f7;border:1px solid #c5e3dc;padding:10px 14px}
+.choice-links .btn:hover{color:#fff;background:var(--teal)}
+.care-end{justify-content:center;gap:24px;margin:24px 0 0;flex-wrap:wrap}
+.care-query,.pref-banner{justify-content:space-between;gap:15px;margin-bottom:15px}
+.pref-banner,.preferences-summary{background:#e7f6f2;border-radius:12px;margin:12px 0;padding:12px 16px}
+.preference-fields{padding:8px 16px;border:1px solid var(--line);border-radius:14px}
+.preference-fields[open]{padding-bottom:18px}
+.preference-fields p{color:var(--muted);margin-top:0}
+.care-path{margin:62px 0 20px}
+.path-items{align-items:flex-start;gap:45px;margin-top:28px}
+.path-items article{flex:1;min-width:0}
+.path-items [data-pic]{height:42px;width:42px;background:transparent;border:1px solid #b2d7d2;border-radius:50%}
+.path-items h3{font-size:20px;margin:16px 0 8px}
+.path-items p{margin:0;color:#496477}
+#dialogBody>h3{font-size:18px;margin-bottom:6px}
+#dialogBody>p{margin-top:4px}
+#patientWelcome h2{font-size:clamp(22px,2.3vw,31px)}
+#message{max-width:1190px;margin:14px auto}
+#directory{margin-top:30px}
+#careNav button,.text-action,.foot-links button,.fast-links button,#userTag,#menuBtn{cursor:pointer}
+@media(max-width:1150px){
+ .header-row:has(#authTop[hidden]) #careNav:not(.open){display:none}
+ .header-row:has(#authTop[hidden]) #menuBtn{display:flex}
+ .header-row #careNav.open{display:grid;position:absolute;inset:100% 0 auto;background:white;gap:0;padding:12px 5vw 18px;border-top:1px solid var(--line);box-shadow:0 14px 20px #14334112}
+ .header-row #careNav.open button{text-align:left;font-size:16px;padding:12px}
+ #userTag{max-width:40vw}
+ .fast-links button{font-size:16px;gap:11px;padding-inline:18px}
+}
+@media(max-width:995px){
+ #careNav:not(.open){display:none}
+ #menuBtn{display:flex;padding-inline:6px}
+ .header-actions{margin-left:auto}
+ .path-items{gap:23px}
+ .fast-links button{padding-inline:14px}
+ .fast-links small{font-size:13px}
+ .care-choice{padding:17px}
+}
+@media(max-width:760px){
+ .fast-links{padding:13px 0}
+ .fast-links button{flex-direction:column;text-align:center;font-size:14px;gap:7px;padding:3px 7px}
+ .fast-links small{display:none}
+ .fast-links [data-pic]{width:39px;height:39px;border-radius:12px}
+ .fast-links svg{width:22px}
+ .fast-links button{height:100%}
+ .contact-band,.path-items{flex-direction:column;align-items:stretch}
+ .path-items article{padding-left:54px;position:relative}
+ .path-items [data-pic]{position:absolute;left:0;top:0}
+ .path-items h3{margin:0 0 6px}
+ #pStep1{margin-top:32px}
+ .care-path{margin-top:38px}
+ .header-row{gap:4px}
+ .motto{font-size:11px}
+ .mk-private{font-size:11px}
+ .mk-hero .chips button{font-size:12px}
+ .logo-words small{font-size:8px}
+ #userTag{max-width:calc(100vw - 142px)}
+ .header-actions #logoutBtn{padding-inline:5px}
+ .choice-links .btn{flex:none}
+ .foot-links nav,.foot-links .tabs{gap:8px 16px}
+ .foot-links .tab,.foot-links button{font-size:14px}
+ .foot-links .tabs{justify-content:start}
+ .care-end{gap:8px 15px}
+ .care-end .btn{flex:none}
+ .care-choice h3{margin:10px 0 16px}
+ .care-choice .choice-links{border-top:1px solid #ebf0f0;padding-top:12px}
+ .care-choice{padding:16px 19px}
+ #contactMK .btn{min-width:0}
+ .filter-care{width:100%}
+ .logo-words{font-size:20px}
+ #authTop{font-size:14px;padding:10px 13px}
+ .header-actions{gap:6px}
+ #patientScreen #pStep1,#contactMK,#directory,#journey section,#patientHelp{scroll-margin-top:137px}
+}
+@media(max-width:380px){
+ .logo-words{font-size:17.5px}
+ .logo-words small{font-size:7px}
+ .motto{font-size:10px}
+ #authTop{font-size:13px;padding:8px 11px}
+ .fast-links button{font-size:13px}
+ .choice-links .btn{padding-inline:10px}
+ .mk-private{font-size:9px}
+}
+@media(min-width:1151px){body:has(#authTop[hidden]) #userTag{max-width:152px}}
+@media print{#careNav,#contactMK,.foot-links,.fast-links,#businessSettings{display:none!important}}
+@media(max-width:600px){.pref-banner{flex-direction:column;align-items:flex-start;gap:0}.pref-banner button{padding:8px 0 0}}
+@media(min-width:1151px) and (max-width:1260px){.header-row:has(#authTop[hidden]) #careNav{gap:12px}.header-row:has(#authTop[hidden]) #careNav button{font-size:14px}}
+#careNav button:focus-visible,.text-action:focus-visible,.fast-links button:focus-visible,.foot-links button:focus-visible,#menuBtn:focus-visible{outline:3px solid #56bdb7;outline-offset:2px}
+
+
+#workDialog h2{margin-top:8px}
+#workDialog li{margin:.55rem 0}
+#workDialog .case-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:21px}
+#authTop{white-space:nowrap}
+@media(max-width:360px){.logo-words small{font-size:7px}}
+</style>
+</head>
+<body>
+ <div class="motto">MK MEDICAL CARE <span>✦ Global Patients. Trusted Indian Care.</span></div>
+ <header class="site-header">
+   <div class="container header-row">
+     <a href="#" class="logo" id="homeLink"><span class="logo-icon">MK</span><span class="logo-words">MK <em>Medical</em> Care<small>INTERNATIONAL PATIENT SERVICES</small></span></a>
+     <nav id="careNav" aria-label="Patient services">
+ <button data-go="treatments">Treatments</button>
+ <button data-go="directory">Hospitals &amp; doctors</button>
+ <button data-go="travel">Plan your visit</button>
+ <button data-go="questions">FAQs</button>
+ <button data-go="aboutMK" class="help-link">About us</button>
+</nav>
+<div class="header-actions"><button id="authTop" data-go="prepare" class="btn secondary">Records</button><button id="menuBtn" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="careNav"><svg viewBox="0 0 24 24" width="25" height="25" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+   </div>
+ </header>
+ <div id="message" role="status" aria-live="polite" class="notice global-notice" hidden></div>
+ <main class="container">
+   <section class="screen active" id="patientScreen">
+     <div id="discovery">
+ <div id="explore">
+  <div class="hero mk-hero">
+  <svg class="mk-landscape" aria-hidden="true" focusable="false" viewBox="0 0 560 420" fill="none">
+    <defs>
+      <linearGradient id="mkSunset" x2="0" y2="1">
+        <stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#ffc88e"/><stop offset="1" stop-color="#ed947e"/>
+      </linearGradient>
+      <linearGradient id="mkLake" x2="0" y2="1">
+        <stop stop-color="#379291"/><stop offset="1" stop-color="#114359"/>
+      </linearGradient>
+      <linearGradient id="mkStone">
+        <stop stop-color="#f8cc9f"/><stop offset=".5" stop-color="#fff3da"/><stop offset=".9" stop-color="#ffedd1"/><stop offset="1" stop-color="#e4ac8b"/>
+      </linearGradient>
+      <linearGradient id="mkShade">
+        <stop stop-color="white" stop-opacity="0"/><stop offset=".31" stop-color="white"/>
+      </linearGradient>
+      <mask id="mkHaze"><path fill="url(#mkShade)" d="M0 0h560v420H0z"/></mask>
+      <clipPath id="mkDisc"><circle cx="325" cy="222" r="151"/></clipPath>
+      <path id="mkSpire" d="M0 0v-16M-3-12Q0-7 3-12M0-22v6" stroke="#f6d490" stroke-linecap="round" stroke-width="1.6"/>
+      <g id="mkPavilion">
+        <use href="#mkSpire" transform="translate(0 -42) scale(.55)"/>
+        <path d="M-14-23q-2-10 8-15l6-6 6 6q10 5 8 15z" fill="url(#mkStone)"/>
+        <path d="M-16-24h32l-2 3h-28zM-17-5h34v5h-34z" fill="#f2bb90"/>
+        <path d="M-12-21h24v16h-24z" fill="#fff0d1"/>
+        <path d="M-9-6v-9q1-3 3-3 3 0 3 3v9zM3-6v-9q1-3 3-3 3 0 3 3v9z" fill="#52787a"/>
+      </g>
+      <g id="mkTower">
+        <path d="M-11 0l5-112H6L11 0z" fill="url(#mkStone)"/>
+        <path d="M2-110L5 0M-3-110L-6 0" stroke="#d99e83" stroke-width="1" opacity=".7"/>
+        <path d="M-15-4h30v6h-30zM-12-40h24l-2 5h-20zM-11-77h22l-2 5h-18zM-10-113h20l-2 5h-16z" fill="#e2a17f"/>
+        <path d="M-14-41h28M-13-78h26M-11-114h22" stroke="#ffe9bb" stroke-width="3"/>
+        <use href="#mkPavilion" transform="translate(0 -115) scale(.64)"/>
+      </g>
+      <g id="mkNiche">
+        <rect y="-30" x="-10" width="20" height="30" rx="1" stroke="#cb8d74" stroke-width="1.2"/>
+        <path d="M-7-2v-12q0-6 7-11 7 5 7 11v12z" fill="#a77469"/>
+        <path d="M-4-2v-11q0-4 4-8 4 4 4 8v11z" fill="#43606a"/>
+      </g>
+      <g id="mkWing">
+        <path d="M-94 0v-74h58V0z" fill="#f6c299"/>
+        <path d="M-94-74h24V0h-24z" fill="#d99b80"/>
+        <use href="#mkNiche" x="-82" y="-37"/><use href="#mkNiche" x="-82" y="-4"/>
+        <use href="#mkNiche" x="-55" y="-37"/><use href="#mkNiche" x="-55" y="-4"/>
+        <path d="M-98-77h63v5h-63zM-96-37h60M-70-74V0" stroke="#ffebc5" stroke-width="2"/>
+        <path d="M-95-80v-12M-70-80v-12" stroke="#ffedcd" stroke-width="3" stroke-linecap="round"/>
+        <use href="#mkPavilion" transform="translate(-59 -79) scale(1.15)"/>
+      </g>
+      <path id="mkCypress" d="M0 0C-12-2-6-28 0-42 6-28 12-2 0 0z"/>
+      <path id="mkBird" d="M-12-4Q-4-4 0 2 3-5 11-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </defs>
+    <g mask="url(#mkHaze)">
+      <circle cx="325" cy="222" r="212" stroke="#94d9cb" stroke-opacity=".19"/>
+      <circle cx="325" cy="222" r="198" stroke="#94d9cb" stroke-opacity=".36" stroke-dasharray="1 6" stroke-width="1.4"/>
+      <circle cx="325" cy="222" r="173" stroke="#ffdda6" stroke-opacity=".45"/>
+      <circle cx="325" cy="222" r="164" fill="#ffe3af" fill-opacity=".075"/>
+      <circle cx="325" cy="222" r="151" fill="url(#mkSunset)"/>
+      <g clip-path="url(#mkDisc)">
+        <path d="M165 173h60q9-15 18-9 22-21 40 7l53 2-32 5H165zM352 130h39q13-23 35-2l37 2v4zM360 211h44q16-19 31-5 25-16 51 4l-10 7H359z" fill="#fff5cf" opacity=".56"/>
+        <path d="M147 268q38-33 79-8t72 5l79-15q44-10 67 0 71-28 109-19v98H147z" fill="#dd8d79"/>
+      </g>
+      <g stroke="#ffd8a0" stroke-width="1.5" stroke-linecap="round">
+        <path d="M129 165v14m-7-7h14M456 68v11m-5.5-5.5h11M523 173v13m-6-6h12M243 47v10m-5-5h10"/>
+      </g>
+      <g fill="#fce3ad"><circle cx="178" cy="90" r="2"/><circle cx="123" cy="268" r="2"/><circle cx="510" cy="117" r="2"/><circle cx="374" cy="34" r="2.5"/></g>
+      <g color="#154759"><use href="#mkBird" transform="translate(242 134) scale(.85)"/><use href="#mkBird" transform="translate(273 120) scale(.55)"/><use href="#mkBird" transform="translate(407 169) scale(.76)"/><use href="#mkBird" transform="translate(381 159) scale(.53)"/></g>
+      <path d="M0 314q33-22 76-16 21-30 80-16 58-38 91 3l150-4q41-27 77-13 30-33 90-26v103H0z" fill="#39817e"/>
+      <path d="M0 318l88-18q43-10 60 1 34-22 70-3l165 4q59-16 87-8 51-25 90-18v70H0z" fill="#185363"/>
+      <g transform="translate(325 315)">
+        <use href="#mkTower" transform="translate(-119 0) scale(.72)"/><use href="#mkTower" transform="translate(119 0) scale(.72)"/>
+        <path d="M-153 0v-9h306V0z" fill="#d7987a"/>
+        <use href="#mkWing"/><use href="#mkWing" transform="scale(-1 1)"/>
+        <path d="M-40-91v-30h80v30z" fill="#ffedcc"/>
+        <path d="M-44-120Q-66-155-23-179Q-7-187 0-196Q7-187 23-179Q66-155 44-120z" fill="url(#mkStone)"/>
+        <path d="M-35-120Q-50-154-16-179L0-196Q-45-153-19-120M35-120Q50-154 16-179L0-196Q45-153 19-120" stroke="#ce9072" opacity=".7" stroke-width="1"/>
+        <path d="M-20-180l4-6 5 3 3-9 4 5 4-12 4 12 4-5 3 9 5-3 4 6q-18-4-40 0" fill="#eaaf75"/>
+        <use href="#mkSpire" transform="translate(0 -196) scale(1.1)"/>
+        <path d="M-45-120h90v5h-90zM-42-107h84v4h-84z" fill="#dfa27c"/>
+        <path d="M-39-96h78V0h-78z" fill="url(#mkStone)"/>
+        <path d="M-41-96h82M-38-94V0M38-94V0" stroke="#fff1cc" stroke-width="4"/>
+        <path d="M-33-89h66V0h-66z" stroke="#d09172" stroke-width="1.5"/>
+        <path d="M-27 0v-44Q-27-62 0-78 27-62 27-44V0z" fill="#af796d"/>
+        <path d="M-22 0v-42Q-22-59 0-72 22-59 22-42V0z" fill="#295665"/>
+        <path d="M-18 0v-39q0-13 18-25 18 12 18 25V0" stroke="#5e8d8a" stroke-width="1.4"/>
+        <use href="#mkNiche" transform="translate(0 -1) scale(1.08)"/>
+        <g fill="#e8a97d"><circle cx="-22" cy="-74" r="4"/><circle cx="22" cy="-74" r="4"/></g>
+        <path d="M-39-97v-9M39-97v-9" stroke="#ebbb86" stroke-width="2"/>
+        <use href="#mkTower" x="-158"/><use href="#mkTower" x="158"/>
+        <path d="M-172-2h344v11h-344z" fill="#f7cba1"/><path d="M-172 5h344v8h-344z" fill="#ae7268"/>
+      </g>
+      <g fill="#103e4e">
+        <use href="#mkCypress" x="190" y="328"/><use href="#mkCypress" x="214" y="334"/>
+        <use href="#mkCypress" x="246" y="338"/><use href="#mkCypress" x="399" y="337"/>
+        <use href="#mkCypress" x="434" y="330"/><use href="#mkCypress" x="455" y="328"/>
+      </g>
+      <path d="M0 328Q70 300 115 318Q144 293 182 327q48-9 100 6h95q20-11 47-7 44-18 66-3 28-29 70-28v73H0z" fill="#0b3547"/>
+      <path d="M0 339h560v81H0z" fill="url(#mkLake)"/>
+      <path d="M187 344h264l-35 4h-87l42 5-83 2-54-3 60-3zm66 15h137l-27 3h-68l-31 2zm53 9h53l-22 3h-62zm-34 13h75l-41 3zm20 12 66-2-37 4z" fill="#ffd8a4" opacity=".75"/>
+      <path d="M176 355h46m160 14h28m-55 9h42m-172-7h28m-98 18h124m149-32h46m-89 41h135m-271 10h69m48-18h83M97 363h54" stroke="#8ad2bd" stroke-width="1.5" stroke-opacity=".6" stroke-linecap="round"/>
+      <path d="M0 328q101-35 183 11l78 3-98 7-60 18 44 4-147 26zm560-34q-39 17-52 38l-84 9 68 7 68 19z" fill="#0c394a"/>
+    </g>
+  </svg>
+  <div class="mk-intro">
+    <span class="mk-private"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3" stroke-linecap="round"/></svg>International patient guide</span>
+    <h1>Plan your care<br><em>in India.</em></h1>
+    <p>Find a treatment, explore hospitals and prepare for your visit. Allow <strong>24–48 hours</strong> for a private estimate once your hospital receives your records.</p>
+    <form id="searchForm" class="searchbar" role="search">
+      <label class="sr-only" for="searchInput">Search by treatment or condition</label>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg>
+      <input spellcheck="false" type="search" id="searchInput" placeholder="Treatment or condition" autocomplete="off">
+      <button class="btn primary" type="submit">Search</button>
+    </form>
+    <div id="quickTreatments" class="chips"></div>
+  </div>
+</div>
+
+  <section class="fast-links" aria-label="Patient resources">
+   <button data-go="directory"><span data-pic="hospital"></span><span>Hospitals &amp; doctors<small>Browse by city or specialty</small></span></button>
+   <button data-go="review"><span data-pic="video"></span><span>Online consultation<small>Prepare for a video appointment</small></span></button>
+   <button data-go="travel"><span data-pic="plane"></span><span>Medical travel guide<small>Visas, arrival and follow-up</small></span></button>
+  </section>
+  <section id="pStep1" class="stage active">
+   <div class="section-heading"><div><span class="eyebrow teal">Find your specialty</span><h2>Explore treatments</h2></div>
+    <label class="filter-care"><span class="sr-only">Filter by specialty</span><select id="careFilter"></select></label>
+   </div>
+   <div class="pref-banner" id="prefBanner" hidden></div>
+   <div class="care-query" id="careSummary" hidden></div>
+   <div id="treatmentResults" class="cards triple"></div>
+   <div class="care-end"><button class="btn secondary" type="button" id="showAll">View all treatments</button><button data-go="directory" class="text-action">Browse hospital departments</button></div>
+  </section>
+  <section class="care-path">
+   <div><span class="eyebrow teal">How it works</span><h2>From a first enquiry to your visit</h2></div>
+   <div class="path-items">
+    <article><span data-pic="records"></span><h3>Prepare your records</h3><p>Describe the treatment you need and prepare your relevant reports. Confirm with the hospital where to send them privately.</p></article>
+    <article><span data-pic="review"></span><h3>Compare estimates</h3><p>Allow 24–48 hours for review. Compare what each hospital includes and which services may cost extra.</p></article>
+    <article><span data-pic="calendar"></span><h3>Confirm your visit</h3><p>Request an appointment, then confirm the date with the hospital. Travelling with a companion? Plan your stay together.</p></article>
+   </div>
+  </section>
+ </div>
+ <section id="directory" hidden></section>
+ <div id="journey"></div>
+ <section id="contactMK" class="contact-band"><div><span class="eyebrow">Private estimates</span><h2>Preparing your medical records?</h2><p>Keep your prescription and relevant reports together. This guide does not collect medical documents. Share records only through a private channel confirmed by your hospital.</p></div>
+ <div class="contact-actions"><button type="button" class="btn" data-go="prepare">View document checklist</button></div></section>
+</div>
+   </section>
+ </main>
+  <footer><div class="container footer-grid"><div><strong>MK Medical Care</strong><p>Global Patients. Trusted Indian Care.</p></div>
+  <div class="footer-disclaimer">Hospital estimates are preliminary. Your final cost may increase or decrease after examination and diagnostic tests in India. An appointment is confirmed separately by the hospital.</div></div><div class="container foot-links">
+ <nav aria-label="About and support"><button data-go="aboutMK">About us</button>
+ <button data-go="privacyMK">Privacy</button><button data-go="termsMK">Terms</button>
+ <button data-go="portal">Estimates</button></nav></div></footer>
+<dialog id="workDialog" class="work-dialog"><div class="dialog-wrap"><button class="close" data-close type="button" aria-label="Close">×</button><div id="dialogBody"></div></div></dialog>
+<noscript>Enable JavaScript to explore the hospital directory, treatment search and travel checklist.</noscript>
+<script>
+const treatments = [
+  ['knee','Knee Replacement','Orthopedics','knee pain knee osteoarthritis arthroplasty'],
+  ['hip','Hip Replacement','Orthopedics','hip pain arthroplasty'],
+  ['cabg','Heart Bypass Surgery (CABG)','Cardiology','heart blockage coronary artery disease bypass surgery'],
+  ['angioplasty','Coronary Angioplasty','Cardiology','heart blockage stent angioplasty coronary'],
+  ['ivf','IVF / Fertility Treatment','Fertility','ivf infertility fertility'],
+  ['dental','Dental Implants','Dental','dental implants teeth'],
+  ['spine','Spine Surgery','Neurosurgery','spine disc back pain'],
+  ['kidney','Kidney Stone Treatment','Urology','kidney stone lithotripsy'],
+  ['cataract','Cataract Surgery','Eye care','cataract eyesight'],
+  ['oncology','Cancer Treatment Consultation','Oncology','cancer chemotherapy oncology'],
+  ['brain','Brain Tumor Surgery','Neurosurgery','brain tumour brain tumor'],
+  ['liver','Liver Transplant Evaluation','Transplant','liver transplant evaluation'],
+  ['ent','Cochlear Implant','ENT','cochlear hearing implant'],
+  ['bariatric','Bariatric Surgery','Weight management','bariatric weight loss surgery'],
+  ['hysterectomy','Hysterectomy','Gynecology','hysterectomy uterine'],
+  ['prostate','Prostate Surgery','Urology','prostate turp'],
+  ['shoulder','Shoulder Replacement','Orthopedics','shoulder pain replacement'],
+  ['cosmetic','Reconstructive Plastic Surgery','Plastic surgery','cosmetic reconstructive plastic surgery']
+,
+  ['acl','ACL Reconstruction','Orthopedics','ligament injury sports knee'],
+  ['valve','Heart Valve Surgery','Cardiology','valve repair replacement aortic heart'],
+  ['fibroid','Fibroid Removal','Gynecology','uterus uterine myomectomy'],
+  ['scoliosis','Scoliosis Surgery','Neurosurgery','spine spinal scoliosis'],
+  ['neuro','Neurology Consultation','Neurology','brain parkinson movement neurology'],
+  ['renal','Kidney Transplant Evaluation','Transplant','kidney renal transplant nephrology'],
+  ['marrow','Bone Marrow Transplant Evaluation','Hematology','bone marrow blood transplant stem cell haematology'],
+  ['gastro','Digestive Health Consultation','Gastroenterology','digestive stomach liver bowel'],
+  ['child','Paediatric Consultation','Pediatrics','pediatric child children paediatrics'],
+  ['second','Medical Second Opinion','Second opinion','video online consultation doctor specialist other treatment']
+].map(([id,name,category,keywords])=>({id,name,category,keywords}));
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getT=id=>treatments.find(t=>t.id===id);
+
+const mkPaths={
+ hospital:'M3 21V8h5m8 0h5v13M8 21V3h8v18M2 21h20M10 8h4m-2-2v4m-2 11v-5h4v5M5.5 12h.1m0 4h-.1m13 0h.1m0-4h-.1',
+ video:'M4 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm12 5 6-3v10l-6-3M6 12h6m-3-3v6',
+ plane:'m3 9 8 1 7-7q4-2 3 2l-6 8 1 8-2 1-4-7-5 3-2-2 4-4-6-2z',
+ calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5',
+ records:'M8 4H5a1 1 0 0 0-1 1v16h16V5a1 1 0 0 0-1-1h-3M8 2h8v5H8zM8 12h8m-8 4h5',
+ review:'M3 3h11v6M3 3v17h7m-3-9h3M7 7h3m9 12 3 3M20 15a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z',
+ Cardiology:'M2 12h5l2-4 4 8 2-4h7M3 9C2 3 9 1 12 6c4-6 10-2 9 3M4 15l8 6 8-6',
+ Orthopedics:'M7 21a2.5 2.5 0 0 1-4-3q-1-4 4-3l8-8c-1-4 3-6 5-3 4 2 2 6-2 5l-9 9c1 3-1 4-2 3z',
+ Fertility:'M12 21S1 13 2 7q2-8 10-2 8-6 10 2c1 6-10 14-10 14Zm0-13a2 2 0 1 1 0 4 2 2 0 1 1 0-4Zm-4 7q4-4 8 0',
+ Oncology:'M4 21 15 8c3-6-5-8-6-3-1 3 8 12 11 15l-3 2L7 10Q5 5 10 3m4 0q6 2 2 8L7 22Z',
+ Neurosurgery:'M12 6c-1-6-7-3-7 1-4 1-4 6-1 8-2 4 4 8 8 5 4 3 10-1 8-5 3-2 3-7-1-8 0-4-6-7-7-1zm0 0v14M5 7q4 0 3 4m11-4q-4 0-3 4M4 15q4-3 5 2m11-2q-4-3-5 2',
+ Dental:'M12 5C3 0 1 7 5 14q3 11 5 5l2-5 2 5q2 6 5-5c4-7 2-14-7-9zM8 8l4 1',
+ 'Eye care':'M2 12q10-15 20 0Q12 27 2 12ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z',
+ default:'M7 4h-2a2 2 0 0 0-2 2v3a5 5 0 0 0 10 0V6a2 2 0 0 0-2-2H9M8 14v1a6 6 0 0 0 12 0v-2m2-2a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z'
+};
+function mkIcon(key){return `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${mkPaths[key]||mkPaths.default}"/></svg>`}
+const prepareMap={
+ Orthopedics:'Which implant or surgical materials are included? Are rehabilitation visits and mobility aids separate?',
+ Cardiology:'Does the estimate cover the proposed device, intensive care and a follow-up appointment?',
+ Neurosurgery:'Which parts of the proposed procedure, monitoring and rehabilitation are included?',
+ Fertility:'How many visits or cycles does this estimate cover? Are medicines and storage billed separately?',
+ Transplant:'Does the estimate cover the assessment only? Ask the hospital about eligibility, documentation and approvals before making plans.',
+ Oncology:'Does this cover a consultation or a treatment course? Ask which tests, medicines and visits are included.',
+ Dental:'How many visits are expected and which materials and fitting appointments are covered?',
+ Pediatrics:'Can a parent stay with the child? Ask about accommodation and interpreter arrangements.',
+ 'Eye care':'Which eye, lens or device is covered? Are follow-up visits included?',
+ Hematology:'What does the initial assessment include? Ask about eligibility, approvals and expected stay.',
+ 'Second opinion':'Will the team provide a written review? Ask whether a video consultation is available.'
+};
+let allCare=false,preferredSite=null,pendingHelp='',pageArea='explore';
+function renderTreatments(){
+  const query=$('#searchInput').value.trim(),area=$('#careFilter').value;
+  const norm=s=>s.toLowerCase().replaceAll('orthopaed','orthoped').replaceAll('paediat','pediat').replaceAll('gynaec','gynec').replace(/[^a-z0-9]+/g,' ').trim();
+  const terms=norm(query).split(' ').filter(Boolean);
+  const shortlist=['knee','cabg','oncology','ivf','spine','angioplasty'];
+  const hits=treatments.filter(t=>(!area||t.category===area)&&terms.every(k=>norm([t.name,t.keywords,t.category].join(' ')).includes(k)));
+  const filter=!!(query||area);
+  const list=filter||allCare?hits:shortlist.map(getT);
+  $('#careSummary').hidden=!filter;
+  $('#careSummary').innerHTML=`<span role="status">${hits.length} matching treatment${hits.length===1?'':'s'}${query?' for “'+esc(query)+'”':''}</span><button class="text-action" data-clear-care>Clear filters</button>`;
+  $('#showAll').hidden=filter;$('#showAll').textContent=allCare?'Show fewer treatments':'View all '+treatments.length+' treatments';
+  $('#prefBanner').hidden=!preferredSite;
+  $('#prefBanner').innerHTML=preferredSite?`<strong>Preferred hospital · ${esc(preferredSite.name)}, ${esc(preferredSite.city)}</strong><button type="button" data-rem-pref class="text-action">Remove preference</button>`:'';
+  $('#treatmentResults').innerHTML=list.map(t=>`<article class="care-choice">
+    <div class="care-dept">${mkIcon(t.category)}<span>${esc(t.category)}</span></div><h3>${esc(t.name)}</h3>
+    <div class="choice-links"><button class="text-action" data-info="${t.id}">Details</button><button type="button" class="btn secondary" data-browse="${t.id}">Find hospitals</button></div></article>`).join('')||'<div class="empty">Try a shorter name or choose a different specialty. You can also request a second opinion.</div>';
+}
+function treatmentDetail(id){
+  const t=getT(id);if(!t)return;
+  closeWork();
+  $('#dialogBody').innerHTML=`<span class="eyebrow teal">${esc(t.category)}</span><h2>${esc(t.name)}</h2>
+  <h3>What to have ready</h3><p>Your doctor’s note, relevant reports and any treatment plan you already have. Attach only records related to this request.</p>
+  <h3>Questions for the hospital</h3><p>${esc(prepareMap[t.category]||'How many hospital visits are expected? Ask about the proposed specialist, tests, accommodation and follow-up costs.')}</p>
+  <div class="notice">Allow 24–48 hours for an estimate after submitting your records to the hospital. Costs can rise or fall after examination in India.</div>
+  <div class="case-buttons"><button type="button" class="btn primary" data-go="prepare">Documents to prepare</button><button class="btn secondary" data-browse="${t.id}">Explore hospitals</button></div>`;
+  $('#workDialog').showModal();$('#workDialog').scrollTop=0;
+}
+function visibleSection(id){requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'}))}
+function navClose(){$('#menuBtn').setAttribute('aria-expanded','false');$('#careNav').classList.remove('open')}
+function showExplore(mode){
+  pageArea=mode;
+  $('#directory').hidden=mode!=='directory';$('#explore').hidden=mode!=='explore';$('#journey').hidden=mode==='directory';
+}
+function goCare(place,tid=''){
+  navClose();closeWork();
+  if(['portal','prepare','review'].includes(place)){showInfo(place);return}
+  const guide=['travel','questions','aboutMK','privacyMK','termsMK'].includes(place);
+  showExplore(place==='directory'?'directory':guide?'guide':'explore');
+  if(place==='directory'){showHospitalDirectory(tid);return}
+  if(place==='privacyMK'||place==='termsMK')$('#'+place).open=true;
+  if(place==='contactMK'){visibleSection('contactMK')}
+  else if(place==='treatments'){renderTreatments();visibleSection('pStep1')}
+  else if(guide)visibleSection(place);
+  else{window.scrollTo({top:0,behavior:'instant'})}
+}
+function initPublicFeatures(){
+  for(const el of $$('[data-pic]'))el.innerHTML=mkIcon(el.dataset.pic);
+  $('#careFilter').innerHTML='<option value="">All specialties</option>'+[...new Set(treatments.map(t=>t.category))].sort().map(k=>'<option>'+esc(k)+'</option>').join('');
+  $('#careFilter').onchange=renderTreatments;
+  $('#showAll').onclick=()=>{allCare=!allCare;renderTreatments();if(!allCare)visibleSection('pStep1')};
+  $('#menuBtn').onclick=()=>$('#menuBtn').setAttribute('aria-expanded',String($('#careNav').classList.toggle('open')));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')navClose()});
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('#menuBtn,#careNav'))navClose();
+    const n=e.target.closest('button');if(!n)return;
+    const d=n.dataset;
+    if(d.go)goCare(d.go);
+    if(d.info)treatmentDetail(d.info);
+    if(d.browse)goCare('directory',d.browse);
+    if('remPref' in d){preferredSite=null;renderTreatments()}
+    if('clearCare' in d){$('#searchInput').value=$('#careFilter').value='';allCare=false;renderTreatments()}
+  });
+  initTravelGuide();initHospitalDirectory();
+}
+
+
+// Public reference data only. No patient data goes into external links or local storage.
+function initHospitalDirectory(){
+  const root=document.getElementById('directory');
+  if(!root||root.querySelector('#hd-cards'))return;
+  const f='https://www.fortishealthcare.com/', a='https://www.apollohospitals.com/', m='https://www.manipalhospitals.com/', x='https://www.maxhealthcare.in/';
+  const facilities=[
+    ['Bengaluru','Fortis Hospital, Bannerghatta Road','bangalore bg road karnataka','Neurosurgery|Cardiology|Urology|Orthopedics|Oncology|Transplant|ENT|Weight management|Gynecology|Plastic surgery|Neurology|Gastroenterology|Hematology|Pediatrics',f+'location/fortis-hospital-bg-road-bangalore',f+'doctors'],
+    ['Chennai','Apollo Hospitals, Greams Road','madras tamil nadu','Cardiology|Orthopedics|Oncology|Urology|Gynecology|ENT|Weight management|Plastic surgery|Neurology|Gastroenterology|Pediatrics|Transplant',a+'hospitals/apollo-hospitals-greams-road-chennai',a+'doctors?f%5B0%5D=cities%3A12&f%5B1%5D=hospital%3A276758'],
+    ['Gurugram','Fortis Memorial Research Institute','gurgaon haryana delhi ncr fmri','Transplant|Oncology|Cardiology|Orthopedics|Neurosurgery|Eye care|Urology|Dental|Gynecology|ENT|Weight management|Plastic surgery|Neurology|Gastroenterology|Hematology|Pediatrics',f+'location/fortis-memorial-research-institute-gurgaon',f+'doctors'],
+    ['Hyderabad','Apollo Hospitals, Jubilee Hills','health city telangana','Fertility|ENT|Gynecology|Urology|Oncology|Cardiology|Orthopedics|Weight management|Plastic surgery|Neurology|Gastroenterology|Pediatrics|Transplant',a+'hospitals/apollo-health-city-jubilee-hills',a+'doctors?f%5B0%5D=cities%3A25&f%5B1%5D=hospital%3A276856'],
+    ['Kolkata','Manipal Hospitals, Salt Lake','calcutta saltlake west bengal','Eye care|Oncology|Orthopedics|Neurosurgery|Cardiology|Gynecology|Urology|Dental|Weight management|Plastic surgery|ENT|Neurology|Gastroenterology|Hematology|Pediatrics',m+'saltlake/specialities/',m+'saltlake/doctors-list/'],
+    ['Mumbai','Fortis Hospital, Mulund','bombay maharashtra','Cardiology|Transplant|Urology|Neurosurgery|Orthopedics|Oncology|Gastroenterology|Neurology',f+'location/fortis-hospital-mulund-mumbai',f+'doctors'],
+    ['New Delhi','Max Super Speciality Hospital, Saket','delhi ncr max superspeciality','Orthopedics|Neurosurgery|Oncology|Cardiology|Urology|Transplant|Neurology|Gastroenterology|Hematology',x+'hospital-network/max-super-speciality-hospital-saket',x+'find-a-doctor?hospital%5B0%5D=max-super-speciality-hospital-saket'],
+    ['Pune','Manipal Hospitals, Kharadi','maharashtra','Orthopedics|Dental|Fertility|Neurosurgery|Urology|Oncology|Cardiology|Gynecology|ENT|Eye care|Plastic surgery|Transplant|Weight management|Neurology|Gastroenterology|Hematology|Pediatrics',m+'kharadi/',m+'kharadi/doctors-list/']
+  ].map(([city,name,aliases,areas,site,doctors])=>({city,name,aliases,areas:areas.split('|'),site,doctors}));
+  const labels={'Transplant':'Transplants','Weight management':'Bariatric surgery','Fertility':'Reproductive medicine','Eye care':'Ophthalmology'};
+  const label=k=>labels[k]||k;
+  const options=values=>values.map(s=>'<option value="'+esc(s)+'">'+esc(label(s))+'</option>').join('');
+  const depts=[...new Set(facilities.flatMap(h=>h.areas))].sort((s,t)=>label(s).localeCompare(label(t)));
+  root.innerHTML=`<header class="hd-intro">
+    <span class="hd-overline"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 21h20M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M6 9H3v12M18 9h3v12M12 6v5M9.5 8.5h5M10 21v-6h4v6"/></svg> Hospital directory</span>
+    <h2>Explore hospitals and doctors</h2>
+    <p>Choose a city or department. Open a hospital’s own doctor directory to check the campus and find a specialist.</p>
+  </header>
+  <div class="hd-filters" role="search" aria-label="Hospital directory">
+    <label>Search<input id="hd-query" type="search" autocomplete="off" maxlength="90" placeholder="Hospital, city or treatment"></label>
+    <label>City<select id="hd-city"><option value="">All cities</option>${options(facilities.map(h=>h.city))}</select></label>
+    <label>Department<select id="hd-area"><option value="">All departments</option>${options(depts)}</select></label>
+  </div>
+  <div class="hd-bar"><span id="hd-count" role="status" aria-live="polite"></span><button id="hd-reset" type="button">Clear filters</button></div>
+  <aside class="hd-info">This independent directory lists selected departments. A listing does not imply a partnership. Confirm your exact procedure and the doctor’s availability with the hospital.</aside>
+  <div id="hd-cards"></div>`;
+  const el=key=>root.querySelector('#hd-'+key);
+  const q=el('query'),city=el('city'),area=el('area'),cards=el('cards');
+  const clean=s=>s.toLowerCase().replace(/orthopaed/g,'orthoped').replace(/gynaec/g,'gynec').replace(/[^a-z0-9]+/g,' ').trim();
+  const arrow='<span aria-hidden="true"> ↗</span>';
+  const pin='<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M19.5 10C19.5 16 12 22 12 22S4.5 16 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+  function render(){
+    const terms=clean(q.value).split(' ').filter(Boolean);
+    const results=facilities.filter(h=>{
+      if((city.value&&h.city!==city.value)||(area.value&&!h.areas.includes(area.value)))return false;
+      const keys=treatments.filter(t=>h.areas.includes(t.category)).map(t=>t.name+' '+t.keywords).join(' ');
+      const search=clean([h.name,h.city,h.aliases,...h.areas,...h.areas.map(label),keys].join(' '));
+      return terms.every(w=>search.includes(w));
+    });
+    const exact=treatments.find(t=>t.id===area.dataset.hdTreatment&&(!area.value||t.category===area.value));
+    el('count').textContent=results.length+' hospital'+(results.length===1?'':'s')+(exact?' · '+(area.value?exact.name:'All departments for '+exact.name):'');
+    cards.innerHTML=results.map(h=>{
+      const ordered=area.value?[area.value,...h.areas.filter(k=>k!==area.value)]:h.areas;
+      const specialties=ordered.map(k=>'<span'+(area.value===k?' class="hd-match"':'')+'>'+esc(label(k))+'</span>');
+      return `<article class="hd-hospital"><div class="hd-location">${pin}${esc(h.city)}</div><h3>${esc(h.name)}</h3>
+      <div class="hd-tags">${specialties.slice(0,3).join('')}</div>
+      <details><summary>More departments (${specialties.length-3})</summary><div class="hd-tags">${specialties.slice(3).join('')}</div></details>
+      <div class="hd-links"><a href="${esc(h.site)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(h.name)} official profile, opens in a new tab">Hospital profile${arrow}</a>
+      <a href="${esc(h.doctors)}" target="_blank" rel="noopener noreferrer" aria-label="Find doctors on the official ${esc(h.name)} provider site, opens in a new tab">Find doctors${arrow}</a></div>
+</article>`;
+    }).join('')||'<div class="hd-empty"><strong>No matching hospitals in this directory</strong><p>Try another city or department, or clear the filters above.</p></div>';
+  }
+  q.addEventListener('input',render);
+  city.addEventListener('change',render);
+  area.addEventListener('change',()=>{area.dataset.hdTreatment='';render()});
+  el('reset').addEventListener('click',()=>{q.value=city.value=area.value=area.dataset.hdTreatment='';render();q.focus()});
+  render();
+}
+function showHospitalDirectory(id=''){
+  initHospitalDirectory();
+  const root=document.getElementById('directory');
+  if(!root)return;
+  const area=root.querySelector('#hd-area'),t=treatments.find(t=>t.id===id);
+  root.querySelector('#hd-query').value=root.querySelector('#hd-city').value='';
+  area.value=t?.category||'';
+  if(area.selectedIndex<0)area.value='';
+  area.dataset.hdTreatment=t?.id||'';
+  root.querySelector('#hd-query').dispatchEvent(new Event('input'));
+  root.scrollIntoView({block:'start'});
+}
+
+function initTravelGuide(){
+  const hub=document.getElementById('journey');
+  if(!hub || hub.dataset.guideReady)return;
+  hub.dataset.guideReady='1';
+  const eVisa='https://www.indianvisaonline.gov.in/evisa/tvoa.html';
+  const paperVisa='https://indianvisaonline.gov.in/visa/index.html';
+  const official=`<a href="${eVisa}" target="_blank" rel="noopener noreferrer">e-Medical visa ↗</a><a href="${paperVisa}" target="_blank" rel="noopener noreferrer">Regular visa ↗</a>`;
+  const stages=[
+    ['Before travel','Prepare for your visit',[
+      'Confirm the hospital, specialist and appointment in writing before booking flights.',
+      'Check visa requirements for you and anyone travelling with you. Ask the hospital for an admission letter if needed.',
+      'Compare the estimate’s inclusions and exclusions. Check deposits, cancellation terms and how to pay the hospital.',
+      'Confirm your accommodation, airport transfer, accessibility needs and preferred language.']],
+    ['In India','Arrive and check in',[
+      'Verify your pickup contact and meeting point with the provider before leaving the terminal.',
+      'Save the hospital entrance, international patient desk and accommodation addresses offline.',
+      'Bring your appointment confirmation and records. Ask for an interpreter if needed.',
+      'Ask for a revised written estimate after the examination and clarify any additional charges.']],
+    ['Going home','Plan your return and follow-up',[
+      'Ask the treating team when you can travel and what documents your airline may need.',
+      'Collect your discharge summary, reports, itemised bill and payment receipts.',
+      'Confirm your follow-up date, time zone, contact person and whether a video appointment is available.',
+      'Ask how to share records securely with your doctor at home and arrange your return transfer.']]
+  ];
+  const faq=[
+    ['Can I submit reports on this page?', 'No. This guide is for planning only. Confirm how to share your records privately with the hospital. For an existing appointment, contact the hospital directly.'],
+    ['Can I speak to a specialist before travelling?', 'Ask for a video consultation or second opinion in your treatment request. Include your preferred language and time zone. Check the doctor’s availability and any fee with the hospital before you confirm.'],
+    ['How do I choose a hospital or doctor?', 'Check the hospital’s own website for the department and specialist. Ask who will oversee your care and what the estimate includes. You can name a preferred doctor or hospital in your request. Availability depends on the hospital.'],
+    ['What should I send with my request?', 'Describe the treatment you need. Prepare relevant reports, prescriptions or discharge summaries. Check how the hospital accepts records securely. Leave out unrelated documents and payment details.'],
+    ['When will my estimate appear?', 'Allow 24–48 hours after submitting the necessary records. Some cases take longer. If you are waiting for a reply, contact your coordinator before sending another request.'],
+    ['Can my final cost change?', 'Yes. The hospital may revise the cost up or down after examination and tests in India. Compare the written inclusions and exclusions and ask about any extra days, tests or services before agreeing.'],
+    ['Can I ask for visa documents?', 'Mention any need for an invitation or admission letter in your request. The hospital can confirm which documents it can provide. Check current requirements with the Indian mission serving your country. Indian authorities decide visa applications.'],
+    ['How do I arrange pickup, accommodation or an interpreter?', 'Choose a private estimate to see the services offered for your case. You can add a hotel or apartment, transport and language assistance or skip them all. Ask about any missing service and confirm arrangements before travelling.'],
+    ['Is my appointment confirmed when I send a request?', 'Wait for a written confirmation from the hospital. A proposed date may still change. Appointment times are shown in India Standard Time (IST).']
+  ];
+  const total=stages.reduce((sum,s)=>sum+s[2].length,0);
+  hub.innerHTML=`<section id="travel" aria-labelledby="travelHeading">
+    <span class="eyebrow teal">International patient guide</span>
+    <h2 id="travelHeading">Plan your visit to India</h2>
+    <div class="trip-grid">
+      <div class="trip-list">
+        <div class="trip-switch" role="group" aria-label="Travel stage">
+          ${stages.map(([title],i)=>`<button type="button" data-stage-guide="${i}" aria-controls="guidePanel${i}" aria-pressed="${i===0}"><span>0${i+1}</span>${title}</button>`).join('')}
+        </div>
+        ${stages.map(([,title,items],i)=>`<div id="guidePanel${i}" class="trip-panel" ${i?'hidden':''}>
+          <h3>${title}</h3>
+          ${items.map(item=>`<label><input autocomplete="off" type="checkbox"><span>${item}</span></label>`).join('')}
+        </div>`).join('')}
+        <div class="trip-progress"><progress value="0" max="${total}" aria-label="Overall checklist progress"></progress><span aria-live="polite">0 of ${total} done</span></div>
+      </div>
+      <aside>
+        <svg viewBox="0 0 78 48" width="78" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="31" height="42" rx="5" transform="rotate(-8 19 24)"/><circle cx="19" cy="21" r="9"/><ellipse cx="19" cy="21" rx="4" ry="9" transform="rotate(-8 19 21)"/><path d="M10 22l18-2M15 36l12-2M45 19l6 1 8-5-12-6 4-2 15 4 6-3q6-2 4 2l-8 6-2 15-4 2-2-13-8 4-3 6z" stroke-linejoin="round"/><path d="M44 29Q35 46 69 42" stroke-dasharray="3 4"/></svg>
+        <h3>Medical visa guidance</h3>
+        <p>Check eligibility and required documents for your nationality on India’s official visa portals. Check separately for a travel companion.</p>
+        <div class="trip-links">${official}</div>
+        <div class="trip-download"><button type="button" class="btn" id="guideSave">Download checklist ↓</button>
+        <small>Your ticks stay on this page until you refresh. Save a copy to use offline.</small></div>
+      </aside>
+    </div>
+  </section>
+  <section id="questions" aria-labelledby="faqHeading">
+    <div><span class="eyebrow teal">Patient FAQs</span><h2 id="faqHeading">Before you decide</h2><p>Before an appointment</p><button type="button" class="btn secondary" data-go="prepare">Documents to prepare</button></div>
+    <div class="faq-items">${faq.map(([title,body])=>`<details><summary>${title}</summary><p>${body}</p></details>`).join('')}</div>
+  </section>
+  <section id="aboutMK" aria-labelledby="aboutMKHeading">
+    <div><span class="eyebrow teal">Our role</span><h2 id="aboutMKHeading">About MK Medical Care</h2>
+    <p>We help international patients request hospital estimates in India, compare what’s included and plan their visit. Your treating doctor and hospital make clinical decisions with you.</p>
+    <button type="button" class="btn primary" data-go="treatments">Explore treatments</button></div>
+    <div>
+      <details id="privacyMK"><summary>Privacy on this page</summary><p>Searches and checklist entries stay in your browser on this page. The guide does not request your identity, login credentials or health records. Check with your hospital before sending documents. Follow each hospital’s privacy guidance when you visit its website.</p></details>
+      <details id="termsMK"><summary>Using this service</summary>
+      <p>Use this service to plan non-urgent care. For emergencies, contact your local emergency services. Provide accurate details and keep your account credentials private.</p>
+      <p>Hospital listings are informational. Confirm the doctor, appointment, costs and cancellation policy directly with the provider. Estimates, travel arrangements and treatment outcomes are subject to change. External sites have their own terms and privacy practices.</p></details>
+    </div>
+  </section>`;
+  const tabs=[...hub.querySelectorAll('[data-stage-guide]')];
+  tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{
+    tabs.forEach((item,n)=>{
+      item.setAttribute('aria-pressed',String(n===i));
+      hub.querySelector('#guidePanel'+n).hidden=n!==i;
+    });
+  }));
+  const ticks=[...hub.querySelectorAll('.trip-panel input')];
+  const showProgress=()=>{
+    const count=ticks.filter(t=>t.checked).length;
+    hub.querySelector('progress').value=count;
+    hub.querySelector('.trip-progress span').textContent=count+' of '+total+' done';
+  };
+  ticks.forEach(t=>t.addEventListener('change',showProgress));
+  hub.querySelector('#guideSave').addEventListener('click',()=>{
+    const lines=['MK Medical Care','Travel checklist for India',''];
+    let n=0;
+    stages.forEach(([,title,items])=>{
+      lines.push(title.toUpperCase(),...items.map(t=>(ticks[n++].checked?'[x] ':'[ ] ')+t),'');
+    });
+    lines.push('Official visa guidance','e-Medical visa',eVisa,'Regular visa',paperVisa);
+    const link=document.createElement('a');
+    const url=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+    link.download='MK_India_Travel_Checklist.txt';link.href=url;
+    hub.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  });
+}
+
+function closeWork(){
+  if($('#workDialog').open)$('#workDialog').close();
+  $('#dialogBody').replaceChildren();
+}
+function showInfo(page){
+  const info={
+    portal:['How hospital estimates work','A hospital needs your treatment history and relevant reports to prepare an individual estimate. Allow 24–48 hours for review. The final cost can increase or decrease after further examination in India.','For a confirmed appointment, please contact the hospital directly using its official website.', 'directory','Find a hospital'],
+    prepare:['Documents to prepare','Keep only the documents relevant to the treatment you are requesting.', '<ul><li>A short summary of your symptoms, diagnosis and previous treatment.</li><li>Your prescription, referral or discharge summary.</li><li>Recent test results and imaging reports, if available.</li><li>Your preferred hospital, specialist and language.</li></ul>For a private estimate, prepare up to 8 PDF, JPG, PNG or WebP files, up to 6 MB in total. Keep medical documents off public pages.', 'portal','How estimates work'],
+    review:['Plan a video consultation','Use the hospital directory to find a specialist. Ask the hospital whether they offer a video consultation for your treatment.', '<ul><li>Agree on a time and time zone, language and any interpreter needs.</li><li>Check the fee and ask which reports the doctor needs in advance.</li><li>Confirm the appointment and ask how to share records privately.</li></ul>', 'directory','Explore hospitals']
+  }[page];
+  $('#dialogBody').innerHTML='<span class="eyebrow teal">MK Medical Care</span><h2 id="infoTitle">'+info[0]+'</h2><p>'+ info[1]+'</p><div>'+info[2]+'</div><div class="case-buttons"><button data-go="'+info[3]+'" class="btn primary">'+info[4]+'</button><button data-close class="btn secondary">Close</button></div>';
+  $('#workDialog').showModal();$('#workDialog').scrollTop=0;
+}
+initPublicFeatures();
+$('#quickTreatments').innerHTML=['Knee Replacement','Heart Bypass Surgery','Angioplasty','IVF'].map(s=>'<button type="button" data-quick="'+esc(s)+'">'+esc(s)+'</button>').join('');
+renderTreatments();
+$('#homeLink').onclick=e=>{e.preventDefault();goCare('home')};
+$('#searchForm').onsubmit=e=>{e.preventDefault();goCare('treatments')};
+$('#searchInput').oninput=renderTreatments;
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button');
+  if(!btn)return;
+  if(btn.dataset.quick){$('#searchInput').value=btn.dataset.quick;$('#careFilter').value='';goCare('treatments')}
+  if('close' in btn.dataset)closeWork();
+});
+
+const startPage=location.hash.slice(1);
+if(['directory','travel','questions','treatments','prepare','aboutMK'].includes(startPage))goCare(startPage);
+else if(getT(startPage))treatmentDetail(startPage);
+</script>
+</body>
+</html>
