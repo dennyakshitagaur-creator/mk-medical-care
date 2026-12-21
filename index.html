@@ -152,7 +152,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
    <button class="tab" data-screen="agency">Medical Agency</button>
    <button class="tab" data-screen="admin">Admin Dashboard</button>
  </div>
- <aside class="container guide-note" role="status"><strong>Portal update</strong> · New estimates and bookings are temporarily paused. Sign in to view existing bookings. Please keep your medical records private.</aside>
+ <aside class="container guide-note" role="status"><a href="https://mk-medical-care.web.app/" rel="noreferrer">Open the new MK Medical Care portal →</a> Sign in there with your existing account to send reports, request private estimates and manage bookings. Patients, agencies and admins use the same sign-in.</aside>
  <div id="message" role="status" aria-live="polite" class="notice global-notice" hidden></div>
  <main class="container">
    <section class="screen active" id="patientScreen">
@@ -280,7 +280,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
    </section>
 
    <section class="screen" id="agencyScreen">
-     <div class="dashboard-banner"><div><span class="eyebrow">MEDICAL PROVIDER PORTAL</span><h1>Agency Dashboard</h1><p>View your agency status and existing bookings. Profile changes and appointment updates are paused.</p></div><div class="banner-icon">✚</div></div>
+     <div class="dashboard-banner"><div><span class="eyebrow">MEDICAL PROVIDER PORTAL</span><h1>Agency Dashboard</h1><p>View your agency status and existing bookings. Use the new portal for profile changes and appointment updates.</p></div><div class="banner-icon">✚</div></div>
      <div id="agencyGate" class="notice subtle">Sign in using an Agency account to view your agency dashboard.</div>
      <div id="agencyWorkspace" hidden>
        <div id="agencyStatus" class="notice"></div>
@@ -293,9 +293,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
      <div class="dashboard-banner"><div><span class="eyebrow">PLATFORM ADMINISTRATION</span><h1>Admin Dashboard</h1><p>View provider registration status and existing booking requests.</p></div><div class="banner-icon">✦</div></div>
      <div id="adminGate" class="notice subtle">Sign in with an administrator account.</div>
      <div id="adminWorkspace" hidden>
-       <div class="section-heading"><div><h2>Registered providers</h2><p>Provider updates are paused during the portal upgrade.</p></div></div>
+       <div class="section-heading"><div><h2>Registered providers</h2><p>Use the new portal for provider approvals and updates.</p></div></div>
        <div id="adminAgencies" class="cards double"></div>
-       <div class="section-heading section-spacer"><div><h2>All booking requests</h2><p>Read-only access during the portal upgrade.</p></div></div>
+       <div class="section-heading section-spacer"><div><h2>All booking requests</h2><p>Use the new portal to manage these requests.</p></div></div>
        <div id="adminBookings" class="cards double"></div>
      </div>
    </section>
@@ -427,7 +427,7 @@ function startRoleListeners(seq,role,uid){
     status.textContent='Checking agency status…';
     watch(doc(db,'agencies',uid),snap=>{
       const agency=snap.data();
-      status.textContent=agency?'Agency status · '+String(agency.status||'Pending').toUpperCase():'Agency registration is paused during the portal update.';
+      status.textContent=agency?'Agency status · '+String(agency.status||'Pending').toUpperCase():'Use the new portal to register your agency.';
       if(agency?.status==='approved'&&agency.ownerUid===uid){if(!bookingOff)listenBookings()}
       else{stopBookings();info(target,'An approved agency profile is required to view assigned bookings.')}
     },()=>{stopBookings();status.textContent='Unable to verify your agency status.'});
