@@ -7,10 +7,11 @@
   const toggle = find('[data-toggle]');
   const controls = find('.landmark-controls');
   const bars = find('.landmark-index');
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const firstDelay = 1500;
   const interval = 4000;
-  let paused = motion.matches || Boolean(navigator.connection?.saveData);
-  let visible = !('IntersectionObserver' in window);
+  // Start without a tap. CSS disables the fade for reduced motion.
+  let paused = false;
+  let visible = true;
   let index = 0, target = 0, generation = 0, timer, gesture;
   const failed = new Set();
 
@@ -32,7 +33,8 @@
     if (paused || !visible || document.hidden || failed.size >= photos.length - 1) return;
     // Load one slide ahead during autoplay so the network wait overlaps the current slide.
     if (!navigator.connection?.saveData) loadPhoto(photos[(index + 1) % photos.length]);
-    timer = setTimeout(() => advance(1, false), interval);
+    const delay = generation === 0 ? firstDelay : interval;
+    timer = setTimeout(() => advance(1, false), delay);
   }
 
   function setPaused(value) {
@@ -133,13 +135,15 @@
   }, {passive:false});
   gallery.addEventListener('touchcancel', () => { gesture = null; }, {passive:true});
   if ('IntersectionObserver' in window) {
+    // Start on short screens even when the photo sits just below the search box.
     new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
+      const inView = entries[entries.length - 1].isIntersecting;
+      if (visible === inView) return;
+      visible = inView;
       schedule();
-    }).observe(gallery);
+    }, {rootMargin: '0px 0px 480px 0px'}).observe(gallery);
   }
   document.addEventListener('visibilitychange', schedule);
-  motion.addEventListener?.('change', event => { if (event.matches) setPaused(true); });
   setPaused(paused);
   prepare(photos[0]).catch(() => {
     failed.add(0);
