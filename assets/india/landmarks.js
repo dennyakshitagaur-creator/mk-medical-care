@@ -8,14 +8,18 @@
   const controls = find('.landmark-controls');
   const bars = find('.landmark-index');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const interval = 6000;
+  const interval = 4000;
   let paused = motion.matches || Boolean(navigator.connection?.saveData);
   let visible = !('IntersectionObserver' in window);
   let index = 0, target = 0, generation = 0, timer, gesture;
   const failed = new Set();
 
-  function prepare(photo) {
+  function loadPhoto(photo) {
     if (!photo.hasAttribute('src')) photo.src = photo.dataset.src;
+  }
+
+  function prepare(photo) {
+    loadPhoto(photo);
     if (photo.complete) return photo.naturalWidth ? Promise.resolve() : Promise.reject();
     return new Promise((resolve,reject) => {
       photo.onload = resolve;
@@ -26,6 +30,8 @@
   function schedule() {
     clearTimeout(timer);
     if (paused || !visible || document.hidden || failed.size >= photos.length - 1) return;
+    // Load one slide ahead during autoplay so the network wait overlaps the current slide.
+    if (!navigator.connection?.saveData) loadPhoto(photos[(index + 1) % photos.length]);
     timer = setTimeout(() => advance(1, false), interval);
   }
 
