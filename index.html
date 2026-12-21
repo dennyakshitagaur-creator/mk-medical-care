@@ -5,6 +5,7 @@
  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
  <meta name="theme-color" content="#0d2940" />
  <title>MK Medical Care | Global Patients. Trusted Indian Care.</title>
+ <meta name="copyright" content="© 2026 MK Medical Care. Original website content and design." />
  <meta name="description" content="Explore treatments, Indian hospitals, specialists and travel planning for international patients. Request a treatment cost estimate after medical review." />
  <style>
 :root{--navy:#0d2940;--navy2:#153f57;--teal:#0f8279;--cyan:#dff5f1;--gold:#edbf7c;--ink:#1d3547;--muted:#647e90;--line:#dce7ee;--bg:#f6f9fc;--white:#fff;--shadow:0 15px 45px rgba(13,41,64,.06)}
@@ -131,6 +132,16 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
 @media(max-width:1150px){.header-row{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0}.guide-nav{order:3;width:100%;justify-content:space-between;gap:10px;overflow-x:auto}.guide-nav a{flex:none;font-size:14px}.header-actions{margin-left:auto}}
 @media(max-width:550px){.guide-nav a{font-size:12px}.guide-nav{gap:7px}.guide-nav a:last-child{display:none}.logo-words{font-size:clamp(18px,5vw,22px)}.logo-words small{font-size:8px}.header-actions .btn{padding:10px 12px}.user-tag{max-width:150px}.guide-note{font-size:14px}.mk-private{font-size:10px}}
 @media(max-width:359px){.header-row{gap:8px}.guide-nav a{font-size:11px}.logo-words small{font-size:7px}.mk-private{font-size:9px}.header-actions .btn{padding:9px 11px}}
+</style>
+<style>
+.site-rights{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px 24px;border-top:1px solid #ffffff33;margin-top:18px;padding-top:15px;color:#d9e9ee}
+.site-rights small{color:inherit;font-size:14px;line-height:1.6;text-wrap:balance}
+.site-rights .credit-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.site-rights .font-license{color:#c4dbe6;font-size:13px;text-underline-offset:3px;padding:4px 0;text-decoration:underline}
+.site-rights .font-license:hover{color:#fff}
+.site-rights a:focus-visible{outline:2px solid #ffda95;outline-offset:3px}
+@media(max-width:600px){.site-rights{justify-content:center;text-align:center}.site-rights small{width:100%;font-size:clamp(13px,4vw,14px)}}
+@media print{.site-rights{color:#173346;border-top-color:#8ca2ab}.site-rights .credit-links{display:none}}
 </style>
 <link rel="stylesheet" href="./public/assets/india/landmarks.css">
  <link rel="stylesheet" href="./public/assets/india/care-quote.css">
@@ -266,7 +277,13 @@ input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
      </div>
    </section>
  </main>
- <footer><div class="container footer-grid"><div><strong>MK Medical Care</strong><p>Global Patients. Trusted Indian Care.</p><a class="landmark-credits" target="_blank" rel="noopener noreferrer" href="./public/assets/india/credits.html">Photo credits</a></div><div class="footer-disclaimer">This platform does not make medical decisions. A clinician must assess suitability, final costs and appointment eligibility. Agency names, rates and bookings remain empty until real providers register and are approved.</div></div></footer>
+ <footer><div class="container footer-grid"><div><strong>MK Medical Care</strong><p>Global Patients. Trusted Indian Care.</p></div><div class="footer-disclaimer">This platform does not make medical decisions. A clinician must assess suitability, final costs and appointment eligibility. Agency names, rates and bookings remain empty until real providers register and are approved.</div></div>
+  <div class="container site-rights">
+    <small>© 2026 MK Medical Care. All rights reserved.</small>
+    <div class="credit-links"><a class="landmark-credits" target="_blank" rel="noopener noreferrer" href="./public/assets/india/credits.html">Photo credits</a>
+      <a class="font-license" target="_blank" rel="noopener noreferrer" href="./public/assets/india/eczar-license.txt">Font license</a></div>
+  </div>
+</footer>
 
  <dialog id="authDialog" class="auth-dialog"><form id="authForm" class="auth-box"><button type="button" class="close" id="authClose" aria-label="Close dialog">×</button><span class="eyebrow teal">SECURE ACCOUNT</span><h2 id="authTitle">Sign in</h2><p id="authHelp" class="muted">Use an email and password to access your private dashboard.</p><label id="authNameWrap" hidden>Name <input id="authName" autocomplete="name" placeholder="Your name"></label><label>Email <input id="authEmail" type="email" required autocomplete="email"></label><label>Password <input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></label><label id="authRoleWrap" hidden>Account type<select id="authRole"><option value="patient">Patient</option><option value="agency">Medical Agency</option></select></label><button class="btn primary fullwidth" id="authSubmit" type="submit">Sign in</button><button type="button" class="btn linkbtn" id="authSwap">Create a new account</button><div id="authError" class="notice error" hidden></div></form></dialog>
  <script type="module">

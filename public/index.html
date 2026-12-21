@@ -5,6 +5,7 @@
  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
  <meta name="theme-color" content="#0d2940" />
  <title>MK Medical Care | Global Patients. Trusted Indian Care.</title>
+ <meta name="copyright" content="© 2026 MK Medical Care. Original website content and design." />
  <meta name="description" content="Explore treatments and hospitals in India. Sign in to share your medical records and receive a cost estimate in your dashboard, usually within 24–48 hours." />
  <style>
 :root{--navy:#0d2940;--navy2:#153f57;--teal:#0f8279;--cyan:#dff5f1;--gold:#edbf7c;--ink:#1d3547;--muted:#647e90;--line:#dce7ee;--bg:#f6f9fc;--white:#fff;--shadow:0 15px 45px rgba(13,41,64,.06)}
@@ -425,6 +426,16 @@ select{appearance:none;padding-right:38px!important;background:#fff url("data:im
 #careNav button:focus-visible,.text-action:focus-visible,.fast-links button:focus-visible,.foot-links button:focus-visible,#menuBtn:focus-visible{outline:3px solid #56bdb7;outline-offset:2px}
 
 </style>
+<style>
+.site-rights{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px 24px;border-top:1px solid #ffffff33;margin-top:18px;padding-top:15px;color:#d9e9ee}
+.site-rights small{color:inherit;font-size:14px;line-height:1.6;text-wrap:balance}
+.site-rights .credit-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.site-rights .font-license{color:#c4dbe6;font-size:13px;text-underline-offset:3px;padding:4px 0;text-decoration:underline}
+.site-rights .font-license:hover{color:#fff}
+.site-rights a:focus-visible{outline:2px solid #ffda95;outline-offset:3px}
+@media(max-width:600px){.site-rights{justify-content:center;text-align:center}.site-rights small{width:100%;font-size:clamp(13px,4vw,14px)}}
+@media print{.site-rights{color:#173346;border-top-color:#8ca2ab}.site-rights .credit-links{display:none}}
+</style>
 <link rel="stylesheet" href="./assets/india/landmarks.css">
  <link rel="stylesheet" href="./assets/india/care-quote.css">
 <script defer src="./assets/india/landmarks.js"></script>
@@ -619,7 +630,7 @@ select{appearance:none;padding-right:38px!important;background:#fff url("data:im
       <h2 class="section-spacer">Appointment requests</h2><div id="adminBookings" class="cards double"></div>
     </div>
   </section></main>
-  <footer><div class="container footer-grid"><div><strong>MK Medical Care</strong><p>Global Patients. Trusted Indian Care.</p><a class="landmark-credits" target="_blank" rel="noopener noreferrer" href="./assets/india/credits.html">Photo credits</a></div>
+  <footer><div class="container footer-grid"><div><strong>MK Medical Care</strong><p>Global Patients. Trusted Indian Care.</p></div>
   <div class="footer-disclaimer">Hospital estimates are preliminary. Your final cost may increase or decrease after examination and diagnostic tests in India. An appointment is confirmed separately by the hospital.</div></div><div class="container foot-links">
  <nav aria-label="About and support"><button data-go="aboutMK">About us</button>
  <button data-go="privacyMK">Privacy</button><button data-go="termsMK">Terms</button>
@@ -628,7 +639,13 @@ select{appearance:none;padding-right:38px!important;background:#fff url("data:im
    <button class="tab" data-screen="agency">Agency portal</button>
    <button class="tab" data-screen="admin">Admin portal</button>
  </div>
-</div></footer>
+</div>
+  <div class="container site-rights">
+    <small>© 2026 MK Medical Care. All rights reserved.</small>
+    <div class="credit-links"><a class="landmark-credits" target="_blank" rel="noopener noreferrer" href="./assets/india/credits.html">Photo credits</a>
+      <a class="font-license" target="_blank" rel="noopener noreferrer" href="./assets/india/eczar-license.txt">Font license</a></div>
+  </div>
+</footer>
  <dialog id="authDialog" class="auth-dialog"><form id="authForm" class="auth-box"><button type="button" class="close" id="authClose" aria-label="Close dialog">×</button><span class="eyebrow teal">SECURE ACCOUNT</span><h2 id="authTitle">Sign in</h2><p id="authHelp" class="muted">Use an email and password to access your private dashboard.</p><label id="authNameWrap" hidden>Name <input id="authName" maxlength="120" autocomplete="name" placeholder="Your name"></label><label>Email <input id="authEmail" type="email" required autocomplete="email"></label><label>Password <input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></label><label id="authRoleWrap" hidden>Account type<select id="authRole"><option value="patient">Patient</option><option value="agency">Medical Agency</option></select></label><button class="btn primary fullwidth" id="authSubmit" type="submit">Sign in</button><button type="button" class="btn linkbtn" id="authSwap">Create a new account</button><div id="authError" class="notice error" hidden></div></form></dialog>
 <dialog id="workDialog" class="work-dialog"><div class="dialog-wrap"><button class="close" data-close type="button" aria-label="Close">×</button><div id="dialogBody"></div></div></dialog>
 <noscript>Please enable JavaScript to request a private estimate.</noscript>
@@ -1835,7 +1852,8 @@ function initTravelGuide(){
       <p>Only submit records you have permission to share. Sign out on shared devices and remove any files you downloaded. For questions about your records, use Ask for help without attaching medical documents.</p></details>
       <details id="termsMK"><summary>Using this service</summary>
       <p>Use this service to plan non-urgent care. For emergencies, contact your local emergency services. Provide accurate details and keep your account credentials private.</p>
-      <p>Hospital listings are informational. Confirm the doctor, appointment, costs and cancellation policy directly with the provider. Estimates, travel arrangements and treatment outcomes are subject to change. External sites have their own terms and privacy practices.</p></details>
+      <p>Hospital listings are informational. Confirm the doctor, appointment, costs and cancellation policy directly with the provider. Estimates, travel arrangements and treatment outcomes are subject to change. External sites have their own terms and privacy practices.</p>
+      <p><strong>Copyright.</strong> Please ask MK Medical Care for permission before republishing our original text or design, unless the law allows that use. Photos and fonts are subject to their own licenses.</p></details>
     </div>
   </section>`;
   const tabs=[...hub.querySelectorAll('[data-stage-guide]')];
