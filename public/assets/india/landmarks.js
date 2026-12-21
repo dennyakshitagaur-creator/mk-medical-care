@@ -94,15 +94,37 @@
     advance(event.key === 'ArrowLeft' ? -1 : 1);
   });
   gallery.addEventListener('touchstart', event => {
-    gesture = event.touches.length === 1 && !event.target.closest('button') ? event.touches[0] : null;
+    if (event.touches.length !== 1) {
+      gesture = null;
+      return;
+    }
+    const {identifier, clientX, clientY} = event.touches[0];
+    gesture = {identifier, clientX, clientY, button:event.target.closest('button')};
+  }, {passive:true});
+  // A drag starting on a control is neither a tap nor a photo swipe.
+  const moved = (start, point) => Math.hypot(point.clientX - start.clientX, point.clientY - start.clientY) > 12;
+  controls.addEventListener('touchmove', event => {
+    if (gesture?.button && (event.touches.length !== 1 || moved(gesture, event.touches[0]))) gesture = null;
   }, {passive:true});
   gallery.addEventListener('touchend', event => {
-    if (!gesture) return;
-    const dx = event.changedTouches[0].clientX - gesture.clientX;
-    const dy = event.changedTouches[0].clientY - gesture.clientY;
+    const start = gesture;
     gesture = null;
+    const end = event.changedTouches[0];
+    if (!start || event.touches.length || !end || end.identifier !== start.identifier || event.defaultPrevented) return;
+    if (start.button) {
+      // A fast swipe can suppress the browser's next click. Handle a clean tap
+      // here and cancel its synthetic click so the control only runs once.
+      if (!event.cancelable || moved(start, end)) return;
+      const hit = document.elementFromPoint(end.clientX, end.clientY);
+      if (!start.button.contains(hit)) return;
+      event.preventDefault();
+      start.button.click();
+      return;
+    }
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
     if (Math.abs(dx)>45 && Math.abs(dx)>1.5*Math.abs(dy)) advance(dx<0 ? 1 : -1);
-  }, {passive:true});
+  }, {passive:false});
   gallery.addEventListener('touchcancel', () => { gesture = null; }, {passive:true});
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
