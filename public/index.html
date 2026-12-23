@@ -439,6 +439,7 @@ select{appearance:none;padding-right:38px!important;background:#fff url("data:im
 <link rel="stylesheet" href="./assets/india/landmarks.css">
  <link rel="stylesheet" href="./assets/india/care-quote.css">
 <script defer src="./assets/india/landmarks.js"></script>
+<style>#login{display:none}#login:target{display:block}</style>
 </head>
 <body>
  <div class="motto">MK MEDICAL CARE <span>✦ Global Patients. Trusted Indian Care.</span></div>
@@ -452,9 +453,10 @@ select{appearance:none;padding-right:38px!important;background:#fff url("data:im
  <button data-go="questions">FAQs</button>
  <button data-go="help" class="help-link">Get help</button>
 </nav>
-<div class="header-actions"><button data-go="desk" type="button" hidden id="userTag" class="user-tag">Dashboard</button><button id="authTop" class="btn secondary">Sign in</button><button id="logoutBtn" class="btn text-btn" hidden>Sign out</button><button id="menuBtn" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="careNav"><svg viewBox="0 0 24 24" width="25" height="25" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+<div class="header-actions"><button data-go="desk" type="button" hidden id="userTag" class="user-tag">Dashboard</button><button id="authTop" type="button" disabled class="btn secondary" aria-haspopup="dialog" aria-controls="authDialog">Sign in</button><button id="logoutBtn" class="btn text-btn" hidden>Sign out</button><button id="menuBtn" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="careNav"><svg viewBox="0 0 24 24" width="25" height="25" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
    </div>
  </header>
+ <div class="container notice" role="status" id="login">Connecting to sign-in… If this message stays here, check your connection and reload.</div>
  <div id="message" role="status" aria-live="polite" class="notice global-notice" hidden></div>
  <main class="container">
    <section class="screen active" id="patientScreen">
@@ -634,11 +636,7 @@ select{appearance:none;padding-right:38px!important;background:#fff url("data:im
   <div class="footer-disclaimer">Hospital estimates are preliminary. Your final cost may increase or decrease after examination and diagnostic tests in India. An appointment is confirmed separately by the hospital.</div></div><div class="container foot-links">
  <nav aria-label="About and support"><button data-go="aboutMK">About us</button>
  <button data-go="privacyMK">Privacy</button><button data-go="termsMK">Terms</button>
- <button data-go="contactMK">Contact us</button></nav> <div class="tabs footer-tabs" aria-label="Dashboards">
-   <button class="tab active" data-screen="patient">Patient portal</button>
-   <button class="tab" data-screen="agency">Agency portal</button>
-   <button class="tab" data-screen="admin">Admin portal</button>
- </div>
+ <button data-go="contactMK">Contact us</button></nav>
 </div>
   <div class="container site-rights">
     <small>© 2026 MK Medical Care. All rights reserved.</small>
@@ -646,9 +644,9 @@ select{appearance:none;padding-right:38px!important;background:#fff url("data:im
       <a class="font-license" target="_blank" rel="noopener noreferrer" href="./assets/india/eczar-license.txt">Font license</a></div>
   </div>
 </footer>
- <dialog id="authDialog" class="auth-dialog"><form id="authForm" class="auth-box"><button type="button" class="close" id="authClose" aria-label="Close dialog">×</button><span class="eyebrow teal">SECURE ACCOUNT</span><h2 id="authTitle">Sign in</h2><p id="authHelp" class="muted">Use an email and password to access your private dashboard.</p><label id="authNameWrap" hidden>Name <input id="authName" maxlength="120" autocomplete="name" placeholder="Your name"></label><label>Email <input id="authEmail" type="email" required autocomplete="email"></label><label>Password <input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></label><label id="authRoleWrap" hidden>Account type<select id="authRole"><option value="patient">Patient</option><option value="agency">Medical Agency</option></select></label><button class="btn primary fullwidth" id="authSubmit" type="submit">Sign in</button><button type="button" class="btn linkbtn" id="authSwap">Create a new account</button><div id="authError" class="notice error" hidden></div></form></dialog>
+ <dialog id="authDialog" aria-labelledby="authTitle" aria-describedby="authHelp" class="auth-dialog"><form id="authForm" class="auth-box"><button type="button" class="close" id="authClose" aria-label="Close dialog">×</button><span class="eyebrow teal">MK Medical Care</span><h2 id="authTitle">Sign in</h2><p id="authHelp" class="muted">Use an email and password to access your private dashboard.</p><label id="authNameWrap" hidden>Name <input id="authName" maxlength="120" autocomplete="name" placeholder="Your name"></label><label>Email <input id="authEmail" autofocus type="email" required autocomplete="email"></label><label>Password <input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></label><label id="authRoleWrap" hidden>Account type<select id="authRole"><option value="patient">Patient</option><option value="agency">Medical Agency</option></select></label><button class="btn primary fullwidth" id="authSubmit" type="submit">Sign in</button><button type="button" class="btn linkbtn" id="authSwap">New here? Create an account</button><div id="authError" role="alert" class="notice error" hidden></div></form></dialog>
 <dialog id="workDialog" class="work-dialog"><div class="dialog-wrap"><button class="close" data-close type="button" aria-label="Close">×</button><div id="dialogBody"></div></div></dialog>
-<noscript>Please enable JavaScript to request a private estimate.</noscript>
+<noscript>Enable JavaScript to sign in and request a private estimate.</noscript>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js';
 import {
@@ -713,9 +711,8 @@ const sorted=arr=>[...arr].sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.s
 function notify(msg,error=false){const e=$('#message');e.textContent=msg;e.className='notice global-notice'+(error?' error':'');e.hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
 function clearNotice(){$('#message').hidden=true;}
 function changeScreen(screen){
-  activeScreen=screen;
+  if(screen!=='patient' && (!['agency','admin'].includes(screen) || !confirmProfile(screen)))return;
   $$('.screen').forEach(e=>e.classList.toggle('active',e.id===screen+'Screen'));
-  $$('.tab').forEach(e=>e.classList.toggle('active',e.dataset.screen===screen));
   clearNotice();window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -739,22 +736,51 @@ function appointmentHTML(b){if(b.status==='declined')return '';if(!['date_propos
   return `<div class="hospital"><b>${b.status==='confirmed'?'Hospital-confirmed appointment':'Proposed date — not yet confirmed'}</b><br>${esc(b.appointment.hospital)} · ${esc(b.appointment.date)} at ${esc(b.appointment.time)} IST</div>`;
 }
 function statusTag(s){return `<span class="tag">${esc(({requested:'Requested',reviewing:'Under review',date_proposed:'Date proposed',confirmed:'Confirmed by hospital',declined:'Declined'})[s]||s)}</span>`;}
+function mayReadPrescription(b){
+  return !!b.prescriptionName && (
+    (confirmProfile('patient') && b.patientUid===signedUser.uid) ||
+    (approvedOwner() && b.agencyUid===signedUser.uid)
+  );
+}
 async function downloadPrescription(bookingId){
-  if(!ready||!signedUser)return notify('Sign in to access your prescription.',true);
+  const seq=session;
+  const allowed=()=>live(seq)&&bookings.some(b=>b.id===bookingId && mayReadPrescription(b));
+  if(!allowed())return;
   try{
     const r=ref(getStorage(app),`prescriptions/${bookingId}/prescription`);
-    const seq=session;const [bytes,meta]=await Promise.all([getBytes(r,10*1024*1024+1),getMetadata(r)]);
-    if(seq!==session)return;const blob=new Blob([bytes],{type:meta.contentType||'application/octet-stream'});
+    const [bytes,meta]=await Promise.all([getBytes(r,10*1024*1024+1),getMetadata(r)]);
+    if(!allowed())return;const blob=new Blob([bytes],{type:meta.contentType||'application/octet-stream'});
     const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;
     const ext=meta.contentType==='application/pdf'?'.pdf':meta.contentType==='image/png'?'.png':meta.contentType==='image/webp'?'.webp':'.jpg';
     link.download='prescription-'+bookingId.slice(0,9)+ext;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
-  }catch(e){notify('File cannot be accessed (perhaps it was not uploaded): '+errText(e),true);}
+  }catch{if(allowed())notify('Unable to open the previous prescription for this booking.',true)}
 }
 
-function openAuth(role){
-  authMode='login';$('#authRole').value=role==='agency'?'agency':'patient';renderAuthDialog();$('#authDialog').showModal();
+// #login is only a request to open the normal dialog, never a role or a token.
+let authReady=false;
+let loginRequested=false;
+function takeLoginLink(){
+  if(location.hash!=='#login')return false;
+  $('#login').hidden=true;
+  try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+  return true;
+}
+function openAuth(){
+  if(!authReady){loginRequested=true;return}
+  if(signedUser || auth.currentUser || $('#authDialog').open)return;
+  authMode='login';
+  $('#authRole').value='patient';
+  renderAuthDialog();
+  $('#authDialog').showModal();
+}
+function mainSignIn(){
+  pendingTreatment=null;
+  pendingHelp='';
+  $('#authHelp').textContent='Use your existing email and password to open your dashboard.';
+  openAuth();
 }
 function renderAuthDialog(){
+  $('#authPassword').autocomplete=authMode==='login'?'current-password':'new-password';
   $('#authTitle').textContent=authMode==='login'?'Sign in':'Create account';
   $('#authSubmit').textContent=authMode==='login'?'Sign in':'Create account';
   $('#authSwap').textContent=authMode==='login'?'New here? Create an account':'Already registered? Sign in';
@@ -861,10 +887,9 @@ async function downloadReport(caseRecord, fileIndex, isStillSignedIn) {
 }
 
 const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
-const ready=true;
 const WARNING='This is a preliminary hospital estimate. Your final medical expenses may increase or decrease after examination and diagnostic tests in India.';
 const HOUR=3600000;
-let session=0,signedUser=null,profile=null,activeScreen='patient',authMode='login';
+let session=0,signedUser=null,profile=null,authMode='login';
 let ownAgency=null,adminAgencies=[],cases=[],bookings=[],unsub=[],caseUnsub=[],releaseTimer;
 let pendingTreatment=null,currentTreatment=null,currentListing=null,currentExtras=null,currentCase=null;
 let caseDraft=null,files=[],offerWatches=new Map(),offers=new Map(),offerErrors=new Set(),registering=false;
@@ -912,7 +937,10 @@ function refreshAccountUI(){
   $('#userTag').textContent=signedUser?((name?'Hi, '+name:'Signed in')+(who()?' · '+who().toUpperCase():'')):'';
   $('#userTag').title=signedUser?name:'';
   $('#userTag').setAttribute('aria-label',name+' · Go to dashboard');
-  $('#userTag').hidden=!signedUser;$('#authTop').hidden=!!signedUser;$('#logoutBtn').hidden=!signedUser;
+  $('#userTag').hidden=!profile;
+  $('#authTop').disabled=!authReady;
+  $('#authTop').hidden=!!signedUser;
+  $('#logoutBtn').hidden=!signedUser;
   $('#patientWelcome').hidden=!confirmProfile('patient');
   $('#patientWelcomeName').textContent=confirmProfile('patient')?(name?'Welcome, '+name:'Welcome back'):'';
   for(const role of ['agency','admin']){
@@ -943,16 +971,19 @@ function startCases(){
   },()=>{bookingState='error';bookings=[];renderTracking()},caseUnsub);
   renderTracking();
 }
+function approvedOwner(){
+  return confirmProfile('agency') && ownAgency?.ownerUid===signedUser.uid && ownAgency.status==='approved';
+}
 function listenForRole(){
   if(who()==='admin'){
     watch(collection(db,'agencies'),snap=>{adminAgencies=rows(snap);renderAdmin();renderCases()},()=>{adminAgencies=[];renderAdmin();notify('Unable to load agency profiles.',true)});
     startCases();
   }else if(who()==='agency'){
     watch(doc(db,'agencies',signedUser.uid),snap=>{
-      const enabled=ownAgency?.status==='approved';
+      const enabled=approvedOwner();
       ownAgency=snap.exists()?{...snap.data(),id:snap.id}:null;
       renderAgency();
-      if(ownAgency?.status==='approved'){if(!enabled)startCases()}
+      if(approvedOwner()){if(!enabled)startCases()}
       else{stopCases();closeWork();$('#agencyBookings').textContent='Appointment requests will appear after approval.'}
     },()=>{ownAgency=null;stopCases();closeWork();renderAgency();notify('Unable to load agency access.',true)});
   }else if(who()==='patient'){
@@ -963,13 +994,17 @@ async function setSession(user){
   const seq=++session;
   const requested=pendingTreatment;
   wipe();signedUser=user;refreshAccountUI();
-  if(!user){changeScreen('patient');return;}
+  changeScreen('patient'); // Until verification only public content is visible.
+  if(!user)return;
+  if($('#authDialog').open)$('#authDialog').close();
   try{
     const snapshot=await getDocFromServer(doc(db,'users',user.uid));
     if(!live(seq))return;
     if(!snapshot.exists())throw Error('Your account profile is missing. Please contact MK Medical Care.');
-    profile=snapshot.data();
-    if(!['patient','agency','admin'].includes(who()))throw Error('This account does not have an active role.');
+    if(snapshot.metadata?.fromCache || snapshot.metadata?.hasPendingWrites)throw Error('Profile not confirmed.');
+    const record=snapshot.data();
+    if(!['patient','agency','admin'].includes(record?.role))throw Error('This account does not have an active role.');
+    profile=record;
     refreshAccountUI();listenForRole();startHelp();pendingTreatment=null;
     changeScreen(who());
     if(confirmProfile('patient')){
@@ -978,15 +1013,21 @@ async function setSession(user){
       else stage(5,false);
     }
     pendingHelp='';preferredSite=null;
-  }catch(e){if(live(seq))notify('Could not load your profile. '+errText(e),true)}
+  }catch(e){
+    if(!live(seq))return;
+    wipe();refreshAccountUI();changeScreen('patient');
+    notify('Could not verify your profile. Sign out and try again or contact MK Medical Care.',true);
+  }
 }
 async function authenticate(e){
   e.preventDefault();const f=e.currentTarget,submit=$('#authSubmit');
   const email=$('#authEmail').value.trim(),password=$('#authPassword').value;
+  if(!authReady || signedUser || auth.currentUser || submit.disabled)return;
   submit.disabled=true;$('#authError').hidden=true;
   try{
     if(authMode==='register'){
       const role=$('#authRole').value, name=$('#authName').value.trim();
+      if(!['patient','agency'].includes(role))throw Error('Choose Patient or Medical Agency.');
       if(!name)throw Error('Enter a name to create your account.');
       registering=true;
       let cred;
@@ -1014,7 +1055,7 @@ function stage(n,scroll=true){
 function requestTreatment(id){
   closeWork();
   if(!getT(id))return;
-  if(!signedUser){pendingTreatment=id;openAuth('patient');$('#authHelp').textContent='Sign in with a Patient account to request a private estimate for '+getT(id).name+'.';return;}
+  if(!signedUser){pendingTreatment=id;openAuth();$('#authHelp').textContent='Sign in with a Patient account to request a private estimate for '+getT(id).name+'.';return;}
   if(!confirmProfile('patient'))return notify('Use a Patient account to send a medical request.',true);
   resetDraft();clearNotice();currentTreatment=getT(id);$('#requestTitle').textContent=currentTreatment.name;
   const f=$('#patientForm');
@@ -1262,7 +1303,7 @@ const kinds=['hotels','apartments','assistants','transport'];
 function renderAgency(){
   const f=$('#agencyForm'),a=ownAgency||{};
   $('#agencyStatus').textContent=ownAgency?'Profile status · '+String(a.status).toUpperCase():'Complete your agency profile to request approval.';
-  $('#agencyQueue').hidden=a.status!=='approved';$('#profileEditor').open=!ownAgency;
+  $('#agencyQueue').hidden=!approvedOwner();$('#profileEditor').open=!ownAgency;
   for(const name of ['name','owner','gst','licence','licenceType','city'])f.elements[name].value=a[name]||'';
   f.elements.hospitals.value=(a.hospitals||[]).join('\n');
   const specialties=a.specialties||Object.keys(a.rates||{});
@@ -1375,12 +1416,12 @@ function renderBookings(){
     const q=offers.get(b.id)?.find(x=>x.id===b.offerId), services=b.offerId?servicesFor(q,b.choices):b.services||[];
     const cost=b.offerId?(q?q.amount+services.reduce((s,e)=>s+e.amount,0):null):b.estimatedTotal;
     return `<article class="card"><div class="review-top">${statusTag(b.status)} <small>Ref ${refLabel(b)}</small></div>
-    <h3>${esc(getT(b.treatmentId)?.name)}</h3><p>${esc(q?.hospital||'')} ${esc(q?.city||'')}</p>
+    <h3>${esc(getT(b.treatmentId)?.name||b.treatmentId||"Booking")}</h3><p>${esc(q?.hospital||'')} ${esc(q?.city||'')}</p>
     ${who()!=='patient'&&p?showContact(p):''}
     ${services.length?'<p>'+services.map(s=>esc(s.label)+' × '+esc(s.qty)).join(' · ')+'</p>':''}
     ${cost!=null?`<div class="rowline"><span>Estimated total</span><strong>${currency(cost)}</strong></div><p>${WARNING}</p>`:''}
     ${appointmentHTML(b)}<p>${esc(b.providerNote||'')}</p>
-    <div class="case-buttons">${b.prescriptionName?`<button class="btn secondary" data-prescription="${esc(b.id)}">Download previous prescription</button>`:''}
+    <div class="case-buttons">${mayReadPrescription(b)?`<button class="btn secondary" data-prescription="${esc(b.id)}">Download previous prescription</button>`:''}
     ${who()!=='patient'?`<button class="btn secondary" data-appointment="${esc(b.id)}">Update appointment</button>`:''}</div></article>`;
   }).join('')||`<div class="empty">${bookingState==='loaded'?'No appointment requests yet.':bookingState==='error'?'Could not load appointments.':'Checking appointments…'}</div>`;
 }
@@ -1484,10 +1525,11 @@ function goCare(place,tid=''){
   navClose();closeWork();
   if(place==='desk'){
     if(!signedUser){$('#authTop').click();return}
+    if(!profile || !confirmProfile(who()))return;
     changeScreen(who());if(who()==='patient')stage(5,false);return;
   }
   if(place==='help'||place==='consult'){
-    if(!signedUser){pendingHelp=place;pendingTreatment=null;openAuth('patient');$('#authHelp').textContent='Use your Patient account to '+(place==='consult'?'request a video consultation.':'ask a coordinator or request a callback.');return}
+    if(!signedUser){pendingHelp=place;pendingTreatment=null;openAuth();$('#authHelp').textContent='Use your Patient account to '+(place==='consult'?'request a video consultation.':'ask a coordinator or request a callback.');return}
     if(who()==='admin'){changeScreen('admin');$('#adminHelp details').open=true;visibleSection('adminHelp');return}
     if(who()!=='patient')return notify('Please use a patient account for help requests.',true);
     changeScreen('patient');stage(5,false);focusHelp();
@@ -1890,19 +1932,36 @@ function initPage(){
   $('#specialties').innerHTML=treatments.map(t=>`<label class="checkbox-line"><input type="checkbox" name="specialty" value="${esc(t.id)}">${esc(t.name)}</label>`).join('');
   $('#quickTreatments').innerHTML=['Knee Replacement','Heart Bypass Surgery','Angioplasty','IVF'].map(s=>`<button type="button" data-quick="${esc(s)}">${esc(s)}</button>`).join('');
   renderTreatments();
-  $('#authTop').onclick=()=>{pendingTreatment=null;$('#authHelp').textContent='Use your account to open your private dashboard.';openAuth(activeScreen==='agency'?'agency':'patient')};
+  $('#authTop').onclick=mainSignIn;
   $('#authClose').onclick=()=>$('#authDialog').close();
-  $('#authDialog').onclose=()=>{$('#authPassword').value='';if(!signedUser&&!auth.currentUser){pendingTreatment=null;pendingHelp=''}};
-  $('#authSwap').onclick=()=>{authMode=authMode==='login'?'register':'login';renderAuthDialog()};
+  $('#authDialog').onclose=()=>{
+    $('#authPassword').value='';
+    if(!signedUser&&!auth.currentUser){
+      pendingTreatment=null;pendingHelp='';$('#authForm').reset();
+    }
+  };
+  let loginHelp='';
+  $('#authSwap').onclick=()=>{
+    if($('#authSubmit').disabled)return;
+    const help=$('#authHelp');
+    if(authMode==='login'){
+      loginHelp=help.textContent;
+      authMode='register';
+      help.textContent='Choose Patient or Medical Agency. If you already have an account, sign in to keep your booking history together.';
+    }else{
+      authMode='login';
+      help.textContent=loginHelp;
+    }
+    $('#authPassword').value='';
+    renderAuthDialog();
+  };
   $('#authForm').onsubmit=authenticate;
   $('#logoutBtn').onclick=async()=>{
-    pendingTreatment=null;await signOut(auth);if(signedUser)await setSession(null);
+    pendingTreatment=null;pendingHelp='';
+    try{await signOut(auth);if(signedUser&&!auth.currentUser)await setSession(null)}
+    catch{notify('Could not sign out. Check your connection and try again.',true)}
   };
   $('#homeLink').onclick=e=>{e.preventDefault();goCare('home')};
-  for(const tab of $$('.tab'))tab.onclick=()=>{
-    changeScreen(tab.dataset.screen);
-    if(tab.dataset.screen==='patient'&&confirmProfile('patient'))stage(5,false);
-  };
   const search=()=>{renderTreatments();$('#pStep1').scrollIntoView({block:'start'})};
   $('#searchForm').onsubmit=e=>{e.preventDefault();search()};
   $('#searchInput').oninput=renderTreatments;
@@ -1947,7 +2006,22 @@ function initPage(){
   document.addEventListener('visibilitychange',()=>{
     if(document.visibilityState==='visible'&&signedUser&&who()){syncOffers();renderTracking()}
   });
-  onAuthStateChanged(auth,user=>{if(!registering)setSession(user)});
+  window.addEventListener('hashchange',()=>{
+    if(!authReady || !takeLoginLink() || $('#authDialog').open)return;
+    if(!signedUser)mainSignIn();
+    else if(profile && !caseDraft && !currentTreatment && !$('#workDialog').open)goCare('desk');
+  });
+  onAuthStateChanged(auth,user=>{
+    if(registering)return;
+    // Wait for the first Firebase result, including any restored session.
+    const first=!authReady;
+    authReady=true;
+    const showLogin=first && (takeLoginLink() || loginRequested) && !user;
+    loginRequested=false;
+    setSession(user);
+    if(showLogin && !pendingTreatment && !pendingHelp)mainSignIn();
+    else if(showLogin)openAuth();
+  },()=>notify('Unable to check your sign-in. Please reload the page.',true));
 }
 initPage();
 
