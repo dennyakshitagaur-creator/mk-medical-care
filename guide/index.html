@@ -6,7 +6,7 @@
  <meta name="theme-color" content="#0d2940" />
  <title>MK Medical Care | Global Patients. Trusted Indian Care.</title>
  <meta name="copyright" content="© 2026 MK Medical Care. Original website content and design." />
- <meta name="description" content="Explore 28 treatments, find hospitals and doctors in eight Indian cities, and plan your medical trip to India with a downloadable checklist." />
+ <meta name="description" content="Explore 28 treatments, find hospitals and doctors in Delhi NCR and Bengaluru (Bangalore), and plan your medical trip to India with a downloadable checklist." />
  <meta name="referrer" content="no-referrer">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
  <style>
@@ -472,7 +472,7 @@ select{appearance:none;padding-right:38px!important;background:#fff url("data:im
   <div class="mk-intro">
     <span class="mk-private"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3" stroke-linecap="round"/></svg>International patient guide</span>
     <h1>Plan your care<br><em>in India.</em></h1>
-    <p>Find a treatment, explore hospitals and prepare for your visit. Allow <strong>24–48 hours</strong> for a private estimate once your hospital receives your records.</p>
+    <p>Our services cover only Delhi NCR and Bengaluru (Bangalore). Allow <strong>24–48 hours</strong> for a private estimate once your hospital receives your records.</p>
     <form id="searchForm" class="searchbar" role="search">
       <label class="sr-only" for="searchInput">Search by treatment or condition</label>
       <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg>
@@ -703,18 +703,25 @@ function initPublicFeatures(){
 function initHospitalDirectory(){
   const root=document.getElementById('directory');
   if(!root)return ()=>{};
-  const f='https://www.fortishealthcare.com/', a='https://www.apollohospitals.com/', m='https://www.manipalhospitals.com/', x='https://www.maxhealthcare.in/';
+  const f='https://www.fortishealthcare.com/',m='https://www.manipalhospitals.com/',x='https://www.maxhealthcare.in/';
+  const ncrCities=['New Delhi','Gurugram','Noida','Ghaziabad','Faridabad'];
+  const serviceCities=[...ncrCities,'Bengaluru'];
   const facilities=[
-    ['Bengaluru','Fortis Hospital, Bannerghatta Road','bangalore bg road karnataka','Neurosurgery|Cardiology|Urology|Orthopedics|Oncology|Transplant|ENT|Weight management|Gynecology|Plastic surgery|Neurology|Gastroenterology|Hematology|Pediatrics',f+'location/fortis-hospital-bg-road-bangalore',f+'doctors'],
-    ['Chennai','Apollo Hospitals, Greams Road','madras tamil nadu','Cardiology|Orthopedics|Oncology|Urology|Gynecology|ENT|Weight management|Plastic surgery|Neurology|Gastroenterology|Pediatrics|Transplant',a+'hospitals/apollo-hospitals-greams-road-chennai',a+'doctors?f%5B0%5D=cities%3A12&f%5B1%5D=hospital%3A276758'],
-    ['Gurugram','Fortis Memorial Research Institute','gurgaon haryana delhi ncr fmri','Transplant|Oncology|Cardiology|Orthopedics|Neurosurgery|Eye care|Urology|Dental|Gynecology|ENT|Weight management|Plastic surgery|Neurology|Gastroenterology|Hematology|Pediatrics',f+'location/fortis-memorial-research-institute-gurgaon',f+'doctors'],
-    ['Gurugram','Max Hospital, Gurugram','gurgaon haryana delhi ncr sushant lok 1 sector 43 max superspeciality max super specialty superspecialty','Orthopedics|Cardiology|Oncology|Urology|Transplant|Neurosurgery|Neurology|Gastroenterology|Hematology|ENT|Gynecology|Plastic surgery|Weight management|Pediatrics',x+'international/en/hospital/max-hospital-gurgaon',x+'find-a-doctor?hospital%5B0%5D=max-hospital-gurgaon','Max Super Speciality Hospital'],
-    ['Hyderabad','Apollo Hospitals, Jubilee Hills','health city telangana','Fertility|ENT|Gynecology|Urology|Oncology|Cardiology|Orthopedics|Weight management|Plastic surgery|Neurology|Gastroenterology|Pediatrics|Transplant',a+'hospitals/apollo-health-city-jubilee-hills',a+'doctors?f%5B0%5D=cities%3A25&f%5B1%5D=hospital%3A276856'],
-    ['Kolkata','Manipal Hospitals, Salt Lake','calcutta saltlake west bengal','Eye care|Oncology|Orthopedics|Neurosurgery|Cardiology|Gynecology|Urology|Dental|Weight management|Plastic surgery|ENT|Neurology|Gastroenterology|Hematology|Pediatrics',m+'saltlake/specialities/',m+'saltlake/doctors-list/'],
-    ['Mumbai','Fortis Hospital, Mulund','bombay maharashtra','Cardiology|Transplant|Urology|Neurosurgery|Orthopedics|Oncology|Gastroenterology|Neurology',f+'location/fortis-hospital-mulund-mumbai',f+'doctors'],
     ['New Delhi','Max Super Speciality Hospital, Saket','delhi ncr max superspeciality','Orthopedics|Neurosurgery|Oncology|Cardiology|Urology|Transplant|Neurology|Gastroenterology|Hematology',x+'hospital-network/max-super-speciality-hospital-saket',x+'find-a-doctor?hospital%5B0%5D=max-super-speciality-hospital-saket'],
-    ['Pune','Manipal Hospitals, Kharadi','maharashtra','Orthopedics|Dental|Fertility|Neurosurgery|Urology|Oncology|Cardiology|Gynecology|ENT|Eye care|Plastic surgery|Transplant|Weight management|Neurology|Gastroenterology|Hematology|Pediatrics',m+'kharadi/',m+'kharadi/doctors-list/']
-  ].map(([city,name,aliases,areas,site,doctors,alternateName=''])=>({city,name,aliases,alternateName,areas:areas.split('|'),site,doctors}));
+    ['New Delhi','Fortis Flt. Lt. Rajan Dhall Hospital, Vasant Kunj','fortis vasant kunj south delhi','Cardiology|Orthopedics|Neurology|Neurosurgery|Dental|ENT|Gastroenterology|Weight management|Hematology|Gynecology|Oncology|Eye care|Transplant|Pediatrics|Plastic surgery|Urology',f+'location/fortis-flt-lt-rajan-dhall-hospital-vasant-kunj',f+'doctors/hospital/fortis-flt-lt-rajan-dhall-hospital-vasant-kunj'],
+    ['Gurugram','Fortis Memorial Research Institute','gurgaon haryana delhi ncr fmri','Transplant|Oncology|Cardiology|Orthopedics|Neurosurgery|Eye care|Urology|Dental|Gynecology|ENT|Weight management|Plastic surgery|Neurology|Gastroenterology|Hematology|Pediatrics',f+'location/fortis-memorial-research-institute-gurgaon',f+'doctors/hospital/fortis-memorial-research-institute-gurgaon'],
+    ['Gurugram','Max Hospital, Gurugram','gurgaon haryana delhi ncr sushant lok 1 sector 43 max superspeciality max super specialty superspecialty','Orthopedics|Cardiology|Oncology|Urology|Transplant|Neurosurgery|Neurology|Gastroenterology|Hematology|ENT|Gynecology|Plastic surgery|Weight management|Pediatrics',x+'international/en/hospital/max-hospital-gurgaon',x+'find-a-doctor?hospital%5B0%5D=max-hospital-gurgaon','Max Super Speciality Hospital'],
+    ['Noida','Fortis Hospital, Noida','sector 62 uttar pradesh up','Cardiology|Orthopedics|Neurosurgery|Neurology|Urology|Dental|Gynecology|ENT|Gastroenterology|Hematology|Oncology|Eye care|Transplant|Pediatrics|Plastic surgery',f+'location/fortis-hospital-noida',f+'doctors/hospital/fortis-hospital-noida'],
+    ['Ghaziabad','Max Super Speciality Hospital, Vaishali','max superspeciality vaishali uttar pradesh up','Oncology|Cardiology|Orthopedics|Transplant|Urology|Gastroenterology|Plastic surgery|Neurosurgery|Gynecology|Fertility',x+'hospital-network/max-super-speciality-hospital-vaishali',x+'find-a-doctor?hospital%5B0%5D=max-super-speciality-hospital-vaishali'],
+    ['Faridabad','Fortis Escorts Hospital, Faridabad','haryana','Cardiology|Orthopedics|Neurosurgery|Neurology|Urology|ENT|Eye care|Plastic surgery|Pediatrics|Gastroenterology|Gynecology|Oncology|Hematology|Dental|Transplant',f+'location/fortis-escorts-hospital-faridabad',f+'doctors/hospital/fortis-escorts-hospital-faridabad'],
+    ['Bengaluru','Fortis Hospital, Bannerghatta Road','bangalore bg road karnataka','Neurosurgery|Cardiology|Urology|Orthopedics|Oncology|Transplant|ENT|Weight management|Gynecology|Plastic surgery|Neurology|Gastroenterology|Hematology|Pediatrics',f+'location/fortis-hospital-bg-road-bangalore',f+'doctors/hospital/location/fortis-hospital-bg-road-bangalore/bengaluru'],
+    ['Bengaluru','Manipal Hospital, Old Airport Road','hal kodihalli karnataka','Orthopedics|Cardiology|Oncology|Fertility|Urology|Neurology|Neurosurgery|Gynecology|Transplant|Hematology|Weight management|Gastroenterology|Pediatrics',m+'oldairportroad/',m+'oldairportroad/doctors-list/'],
+    ['Bengaluru','Manipal Hospital, Whitefield','itpl hoodi karnataka','Neurology|Cardiology|Orthopedics|Oncology|Neurosurgery|Gynecology|Transplant|Pediatrics|Urology|Fertility|Weight management|ENT|Dental|Gastroenterology',m+'whitefield/',m+'whitefield/doctors-list/']
+  ].filter(([city])=>serviceCities.includes(city))
+   .map(([city,name,aliases,areas,site,doctors,alternateName=''])=>({
+     city,name,aliases,alternateName,areas:areas.split('|'),site,doctors,
+     region:ncrCities.includes(city)?'Delhi NCR':'Bangalore'
+   }));
   const labels={'Transplant':'Transplants','Weight management':'Bariatric surgery','Fertility':'Reproductive medicine','Eye care':'Ophthalmology'};
   const label=k=>labels[k]||k;
   const options=values=>values.map(s=>'<option value="'+esc(s)+'">'+esc(label(s))+'</option>').join('');
@@ -722,11 +729,11 @@ function initHospitalDirectory(){
   root.innerHTML=`<header class="hd-intro">
     <span class="hd-overline"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 21h20M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M6 9H3v12M18 9h3v12M12 6v5M9.5 8.5h5M10 21v-6h4v6"/></svg> Hospital directory</span>
     <h2>Explore hospitals and doctors</h2>
-    <p>Choose a city or department. Open a hospital’s own doctor directory to check the campus and find a specialist.</p>
+    <p><strong>MK Medical Care serves only Delhi and the surrounding National Capital Region (NCR), and Bengaluru (Bangalore).</strong> Choose a city or department to find a hospital.</p>
   </header>
   <div class="hd-filters" role="search" aria-label="Hospital directory">
     <label>Search<input id="hd-query" type="search" autocomplete="off" maxlength="90" placeholder="Hospital, city or treatment"></label>
-    <label>City<select id="hd-city" autocomplete="off"><option value="">All cities</option>${options([...new Set(facilities.map(h=>h.city))])}</select></label>
+    <label>City<select id="hd-city" autocomplete="off"><option value="">All cities</option><option value="Delhi NCR">Delhi NCR (all cities)</option>${options(serviceCities)}</select></label>
     <label>Department<select id="hd-area" autocomplete="off"><option value="">All departments</option>${options(depts)}</select></label>
   </div>
   <div class="hd-bar"><span id="hd-count" role="status" aria-live="polite"></span><button id="hd-reset" type="button">Clear filters</button></div>
@@ -740,9 +747,10 @@ function initHospitalDirectory(){
   function render(){
     const terms=clean(q.value).split(' ').filter(Boolean);
     const results=facilities.filter(h=>{
-      if((city.value&&h.city!==city.value)||(area.value&&!h.areas.includes(area.value)))return false;
+      if(city.value&&city.value!==h.city&&city.value!==h.region)return false;
+      if(area.value&&!h.areas.includes(area.value))return false;
       const keys=treatments.filter(t=>h.areas.includes(t.category)).map(t=>t.name+' '+t.keywords).join(' ');
-      const search=clean([h.name,h.city,h.aliases,h.alternateName,...h.areas,...h.areas.map(label),keys].join(' '));
+      const search=clean([h.name,h.city,h.region,h.aliases,h.alternateName,...h.areas,...h.areas.map(label),keys].join(' '));
       return terms.every(w=>search.includes(w));
     });
     const exact=treatments.find(t=>t.id===area.dataset.hdTreatment&&(!area.value||t.category===area.value));
@@ -858,7 +866,7 @@ function initTravelGuide(){
   </section>
   <section id="aboutMK" aria-labelledby="aboutMKHeading">
     <div><span class="eyebrow teal">Our role</span><h2 id="aboutMKHeading">About MK Medical Care</h2>
-    <p>We help international patients request hospital estimates in India, compare what’s included and plan their visit. Your treating doctor and hospital make clinical decisions with you.</p>
+    <p>We help international patients request estimates, compare costs and plan visits to hospitals in Delhi NCR and Bengaluru. Your treating doctor and hospital make clinical decisions with you.</p>
     <button type="button" class="btn primary" data-go="treatments">Explore treatments</button></div>
     <div>
       <details id="privacyMK"><summary>Privacy on this page</summary><p>Searches and checklist entries stay in your browser on this page. The guide does not request your identity, login credentials or health records. Check with your hospital before sending documents. Follow each hospital’s privacy guidance when you visit its website.</p></details>
