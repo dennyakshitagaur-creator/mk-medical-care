@@ -662,15 +662,19 @@ function showExplore(mode){
   pageArea=mode;
   $('#directory').hidden=mode!=='directory';$('#explore').hidden=mode!=='explore';$('#journey').hidden=mode==='directory';
 }
+const guideSections=['travel','questions','aboutMK','privacyMK','termsMK'];
 function goCare(place,tid=''){
   navClose();closeWork();
   if(['portal','prepare','review'].includes(place)){showInfo(place);return}
-  const guide=['travel','questions','aboutMK','privacyMK','termsMK'].includes(place);
+  // Only section names belong in the address. Keep searches and filters on the page.
+  const hash=place==='home'?'':'#'+place;
+  if(location.hash!==hash)history.pushState(null,'',hash||location.pathname+location.search);
+  const guide=guideSections.includes(place);
   showExplore(place==='directory'?'directory':guide?'guide':'explore');
   if(place==='directory'){showHospitalDirectory(tid);return}
   if(place==='privacyMK'||place==='termsMK')$('#'+place).open=true;
   if(place==='contactMK'){visibleSection('contactMK')}
-  else if(place==='treatments'){renderTreatments();visibleSection('pStep1')}
+  else if(place==='treatments'){allCare=true;renderTreatments();visibleSection('pStep1')}
   else if(guide)visibleSection(place);
   else{window.scrollTo({top:0,behavior:'instant'})}
 }
@@ -689,7 +693,7 @@ function initPublicFeatures(){
     if(d.info)treatmentDetail(d.info);
     if(d.browse)goCare('directory',d.browse);
     if('remPref' in d){preferredSite=null;renderTreatments()}
-    if('clearCare' in d){$('#searchInput').value=$('#careFilter').value='';allCare=false;renderTreatments()}
+    if('clearCare' in d){$('#searchInput').value=$('#careFilter').value='';renderTreatments()}
   });
   initTravelGuide();initHospitalDirectory();
 }
@@ -904,9 +908,19 @@ document.addEventListener('click',e=>{
   if('close' in btn.dataset)closeWork();
 });
 
-const startPage=location.hash.slice(1);
-if(['directory','travel','questions','treatments','prepare','aboutMK'].includes(startPage))goCare(startPage);
-else if(getT(startPage))treatmentDetail(startPage);
+function restoreGuide(){
+  const page=location.hash.slice(1);
+  if(['directory','treatments','contactMK',...guideSections].includes(page)){
+    goCare(page);
+    return;
+  }
+  navClose();closeWork();showExplore('explore');
+  if(getT(page))treatmentDetail(page);
+  else if(page==='prepare')showInfo(page);
+  else window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('popstate',restoreGuide);
+if(location.hash)restoreGuide();
 </script>
 </body>
 </html>

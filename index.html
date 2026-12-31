@@ -263,10 +263,16 @@ const publicTreatments=[
 const $=s=>document.querySelector(s);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const getT=id=>publicTreatments.find(t=>t.id===id);
+// Match the patient guide's spelling and punctuation rules on both sides of a search.
+const normalizeSearch=s=>s.toLowerCase().replaceAll('orthopaed','orthoped').replaceAll('paediat','pediat').replaceAll('gynaec','gynec').replace(/[^a-z0-9]+/g,' ').trim();
 function renderTreatments(){
-  let q=$('#searchInput').value.trim().toLowerCase();
-    const featured=['knee','cabg','oncology','ivf','spine','angioplasty'];
-    const choices=q?publicTreatments.filter(t=>q.split(/\s+/).every(w=>(t.name+' '+t.category+' '+t.keywords).toLowerCase().includes(w))):featured.map(getT);
+  const query=$('#searchInput').value.trim();
+  const terms=normalizeSearch(query).split(' ').filter(Boolean);
+  const featured=['knee','cabg','oncology','ivf','spine','angioplasty'];
+  const choices=query?publicTreatments.filter(t=>{
+    const text=normalizeSearch([t.name,t.category,t.keywords].join(' '));
+    return terms.length && terms.every(term=>text.includes(term));
+  }):featured.map(getT);
     $('#treatmentResults').innerHTML=choices.map(t=>`<article class="card guide-card"><div><span class="tag">${esc(t.category)}</span></div><h3>${esc(t.name)}</h3><div class="guest-links"><a class="btn secondary" href="./guide/#${esc(t.id)}">Treatment details</a><a href="./guide/#directory">Find hospitals</a></div></article>`).join('')||'<div class="empty">No matching treatment. <a href="./guide/#directory">Explore hospital departments</a></div>';
 
 }
