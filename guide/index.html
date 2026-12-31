@@ -695,14 +695,14 @@ function initPublicFeatures(){
     if('remPref' in d){preferredSite=null;renderTreatments()}
     if('clearCare' in d){$('#searchInput').value=$('#careFilter').value='';renderTreatments()}
   });
-  initTravelGuide();initHospitalDirectory();
+  initTravelGuide();
 }
 
 
 // Public reference data only. No patient data goes into external links or local storage.
 function initHospitalDirectory(){
   const root=document.getElementById('directory');
-  if(!root||root.querySelector('#hd-cards'))return;
+  if(!root)return ()=>{};
   const f='https://www.fortishealthcare.com/', a='https://www.apollohospitals.com/', m='https://www.manipalhospitals.com/', x='https://www.maxhealthcare.in/';
   const facilities=[
     ['Bengaluru','Fortis Hospital, Bannerghatta Road','bangalore bg road karnataka','Neurosurgery|Cardiology|Urology|Orthopedics|Oncology|Transplant|ENT|Weight management|Gynecology|Plastic surgery|Neurology|Gastroenterology|Hematology|Pediatrics',f+'location/fortis-hospital-bg-road-bangalore',f+'doctors'],
@@ -726,8 +726,8 @@ function initHospitalDirectory(){
   </header>
   <div class="hd-filters" role="search" aria-label="Hospital directory">
     <label>Search<input id="hd-query" type="search" autocomplete="off" maxlength="90" placeholder="Hospital, city or treatment"></label>
-    <label>City<select id="hd-city"><option value="">All cities</option>${options([...new Set(facilities.map(h=>h.city))])}</select></label>
-    <label>Department<select id="hd-area"><option value="">All departments</option>${options(depts)}</select></label>
+    <label>City<select id="hd-city" autocomplete="off"><option value="">All cities</option>${options([...new Set(facilities.map(h=>h.city))])}</select></label>
+    <label>Department<select id="hd-area" autocomplete="off"><option value="">All departments</option>${options(depts)}</select></label>
   </div>
   <div class="hd-bar"><span id="hd-count" role="status" aria-live="polite"></span><button id="hd-reset" type="button">Clear filters</button></div>
   <aside class="hd-info">This independent directory lists selected departments. A listing does not imply a partnership. Confirm your exact procedure and the doctor’s availability with the hospital.</aside>
@@ -758,23 +758,38 @@ function initHospitalDirectory(){
 </article>`;
     }).join('')||'<div class="hd-empty"><strong>No matching hospitals in this directory</strong><p>Try another city or department, or clear the filters above.</p></div>';
   }
-  q.addEventListener('input',render);
-  city.addEventListener('change',render);
-  area.addEventListener('change',()=>{area.dataset.hdTreatment='';render()});
-  el('reset').addEventListener('click',()=>{q.value=city.value=area.value=area.dataset.hdTreatment='';render();q.focus()});
-  render();
-}
-function showHospitalDirectory(id=''){
-  initHospitalDirectory();
-  const root=document.getElementById('directory');
-  if(!root)return;
-  const area=root.querySelector('#hd-area'),t=treatments.find(t=>t.id===id);
-  root.querySelector('#hd-query').value=root.querySelector('#hd-city').value='';
-  area.value=t?.category||'';
-  if(area.selectedIndex<0)area.value='';
-  area.dataset.hdTreatment=t?.id||'';
-  root.querySelector('#hd-query').dispatchEvent(new Event('input'));
-  root.scrollIntoView({block:'start'});
+  // Remember this visit on refresh and Back/Forward without putting searches in links.
+  function saveFilters(){
+    const state={...history.state};
+    const treatment=area.dataset.hdTreatment||'';
+    if(q.value||city.value||area.value||treatment){
+      state.hospitalFilters={query:q.value,city:city.value,department:area.value,treatment};
+    }else{
+      delete state.hospitalFilters;
+    }
+    history.replaceState(state,'');
+  }
+  function update(){render();saveFilters()}
+  q.addEventListener('input',update);
+  city.addEventListener('change',update);
+  area.addEventListener('change',()=>{area.dataset.hdTreatment='';update()});
+  el('reset').addEventListener('click',()=>{
+    q.value=city.value=area.value=area.dataset.hdTreatment='';
+    update();q.focus();
+  });
+  return function openDirectory(id=''){
+    const saved=id?{}:(history.state?.hospitalFilters||{});
+    const treatment=getT(id||saved.treatment);
+    q.value=typeof saved.query==='string'?saved.query.slice(0,90):'';
+    city.value=saved.city||'';
+    if(city.selectedIndex<0)city.value='';
+    area.value=treatment?.category||saved.department||'';
+    if(area.selectedIndex<0)area.value='';
+    area.dataset.hdTreatment=treatment?.id||'';
+    render();
+    if(id)saveFilters();
+    root.scrollIntoView({block:'start'});
+  };
 }
 
 function initTravelGuide(){
@@ -895,6 +910,7 @@ function showInfo(page){
   $('#dialogBody').innerHTML='<span class="eyebrow teal">MK Medical Care</span><h2 id="infoTitle">'+info[0]+'</h2><p>'+ info[1]+'</p><div>'+info[2]+'</div><div class="case-buttons"><button data-go="'+info[3]+'" class="btn primary">'+info[4]+'</button><button data-close class="btn secondary">Close</button></div>';
   $('#workDialog').showModal();$('#workDialog').scrollTop=0;
 }
+const showHospitalDirectory=initHospitalDirectory();
 initPublicFeatures();
 $('#quickTreatments').innerHTML=['Knee Replacement','Heart Bypass Surgery','Angioplasty','IVF'].map(s=>'<button type="button" data-quick="'+esc(s)+'">'+esc(s)+'</button>').join('');
 renderTreatments();
